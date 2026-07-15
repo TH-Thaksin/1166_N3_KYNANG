@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo Đào tạo & EMAS 2025-2026 — 9 Điện thoại viên</title>
+<style>
+  :root {
+    --surface-1: #fcfcfb;
+    --page: #f9f9f7;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --grid: #e1e0d9;
+    --baseline: #c3c2b7;
+    --border: rgba(11,11,11,0.10);
+    --blue: #2a78d6;
+    --blue-100: #cde2fb;
+    --blue-300: #6da7ec;
+    --good: #0ca30c;
+    --good-bg: #e6f5e6;
+    --warning: #b8790f;
+    --warning-bg: #fdf1da;
+    --serious: #c15a2f;
+    --serious-bg: #fbe6db;
+    --critical: #d03b3b;
+    --critical-bg: #fbe2e2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-1: #1a1a19;
+      --page: #0d0d0d;
+      --text-primary: #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted: #898781;
+      --grid: #2c2c2a;
+      --baseline: #383835;
+      --border: rgba(255,255,255,0.10);
+      --blue: #3987e5;
+      --blue-100: #184f95;
+      --blue-300: #2a78d6;
+      --good: #0ca30c;
+      --good-bg: #123312;
+      --warning: #c98500;
+      --warning-bg: #3a2c0c;
+      --serious: #d9713f;
+      --serious-bg: #3a2416;
+      --critical: #e66767;
+      --critical-bg: #3a1414;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0 0 80px 0;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 1.65rem; margin: 0 0 6px 0; }
+  h2 { font-size: 1.25rem; margin: 40px 0 14px 0; padding-top: 8px; border-top: 1px solid var(--grid); }
+  h3 { font-size: 1.05rem; margin: 0 0 8px 0; }
+  .subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 28px; }
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .lede { font-size: 1rem; color: var(--text-primary); }
+  ul.findings { margin: 10px 0 0 0; padding-left: 20px; }
+  ul.findings li { margin-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.02em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .table-scroll { overflow-x: auto; }
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-critical { background: var(--critical-bg); color: var(--critical); }
+  .badge-serious { background: var(--serious-bg); color: var(--serious); }
+  .badge-warning { background: var(--warning-bg); color: var(--warning); }
+  .badge-good { background: var(--good-bg); color: var(--good); }
+  .badge-muted { background: var(--grid); color: var(--text-secondary); }
+
+  .barchart { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .barrow { display: grid; grid-template-columns: 150px 1fr 56px; align-items: center; gap: 10px; }
+  .barrow .label { font-size: 0.85rem; color: var(--text-primary); }
+  .bartrack { position: relative; height: 18px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+  .barfill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .barrow .val { font-size: 0.85rem; font-variant-numeric: tabular-nums; text-align: right; color: var(--text-secondary); }
+  .legend { display: flex; gap: 18px; margin-top: 12px; font-size: 0.8rem; color: var(--text-secondary); flex-wrap: wrap; }
+  .legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .matrix-cell { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 6px 4px; border-radius: 6px; font-size: 0.72rem; text-align: center; line-height: 1.3; }
+  .cell-issue { background: var(--serious-bg); color: var(--serious); }
+  .cell-none { background: var(--grid); color: var(--text-muted); }
+  .cell-coach { background: var(--warning-bg); color: var(--warning); }
+
+  details.agent { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; }
+  details.agent > summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  details.agent > summary::-webkit-details-marker { display: none; }
+  details.agent > summary .chev { color: var(--text-muted); font-size: 0.8rem; transition: transform 0.15s; }
+  details.agent[open] > summary .chev { transform: rotate(90deg); }
+  .agent-body { padding: 0 20px 20px 20px; border-top: 1px solid var(--grid); }
+  .agent-body h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-secondary); margin: 18px 0 8px 0; }
+  .quote { border-left: 3px solid var(--blue-300); padding: 6px 14px; margin: 8px 0; font-size: 0.88rem; color: var(--text-secondary); background: var(--page); border-radius: 0 6px 6px 0; }
+  .quote b { color: var(--text-primary); }
+  .stat-row { display: flex; gap: 20px; flex-wrap: wrap; margin: 10px 0 4px 0; }
+  .stat { min-width: 130px; }
+  .stat .n { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.02em; }
+  .plan-list { margin: 6px 0 0 0; padding-left: 20px; }
+  .plan-list li { margin-bottom: 6px; }
+  .note { font-size: 0.85rem; color: var(--text-muted); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .toc a { font-size: 0.8rem; padding: 4px 10px; background: var(--page); border: 1px solid var(--border); border-radius: 999px; color: var(--text-primary); text-decoration: none; }
+  .toc a:hover { border-color: var(--blue-300); }
+  .src { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <h1>Đào tạo &amp; Chấm điểm EMAS — 9 Điện thoại viên</h1>
+  <div class="subtitle">Đối chiếu lịch sử đào tạo/coaching 2025 với hiện trạng cuộc gọi tháng 6/2026 · Nguồn: <code>D:\CLAUDE\BRCD\EMAS</code> (thư mục 2025 &amp; 2026)</div>
+
+  <div class="card">
+    <div class="lede"><b>Tóm tắt điều hành.</b> Trong 9 ĐTV, 5 người có hồ sơ đào tạo/coaching riêng trong 2025 (Trần Thị Minh Thiện, Đinh Thị Thảo, Đường Phương Thảo, Bùi Thị Kim Anh, Nguyễn Thị Quế Anh). Đối chiếu với 643 cuộc gọi bị gắn cờ/phàn nàn của khách hàng trong tháng 6/2026:</div>
+    <ul class="findings">
+      <li><b>4 ĐTV lỗi lặp lại, chưa cải thiện rõ:</b> Trần Thị Minh Thiện, Đinh Thị Thảo, Đặng Thị Thu Thủy, Bùi Thị Kim Anh — đúng chủ đề đã được đào tạo 2 năm/2 đợt trở lên (xin lỗi chủ động, đồng cảm, ngắt lời) vẫn là lỗi phổ biến nhất trong lời khuyên AI tháng 6/2026.</li>
+      <li><b>1 ca thành công rõ rệt:</b> Đường Phương Thảo — bị nhắc ở cả 3 đợt 2025 nhưng đến 6/2026 có chỉ số tốt nhất trong toàn nhóm 9 người (thấp nhất về tỷ lệ khách "không hài lòng với ĐTV", ngắt lời, thiếu đồng cảm). Bằng chứng cho thấy đào tạo có hiệu quả nếu theo sát.</li>
+      <li><b>1 ca ưu tiên khẩn, tách riêng khỏi mẫu "đào tạo nhiều đợt":</b> Nguyễn Thị Quế Anh — từng được coaching 1-kèm-1 tháng 8/2025 (không thuộc 3 đợt lớp chính thức), nhưng đến 6/2026 lại là người có chỉ số kém nhất toàn bộ 9 ĐTV, kèm sự cố mới phát sinh 7/2026.</li>
+      <li><b>3 ĐTV không có hồ sơ đào tạo 2025:</b> Cao Thị Minh Tâm, Trần Thị Kim Loan, Hà Thị Thục Yến. Trong đó Kim Loan có chỉ số bất mãn khách hàng cao (26,9%) dù chưa từng được đào tạo riêng — cần điều tra nguyên nhân trước khi xếp lớp.</li>
+    </ul>
+    <div class="toc">
+      <a href="#tongquan">Tổng quan số liệu</a>
+      <a href="#matrix">Ma trận đào tạo 2025</a>
+      <a href="#chuacaithien">Nhóm chưa cải thiện</a>
+      <a href="#thanhcong">Ca thành công</a>
+      <a href="#khan">Ca ưu tiên khẩn</a>
+      <a href="#theodoi">Nhóm cần theo dõi</a>
+      <a href="#chuongtrinh">Chương trình đào tạo Q3/2026</a>
+      <a href="#phuongphap">Ghi chú phương pháp</a>
+    </div>
+  </div>
+
+  <h2 id="tongquan">1. Tổng quan hiện trạng tháng 6/2026</h2>
+  <div class="card">
+    <h3>Tỷ lệ cuộc gọi khách hàng "không hài lòng với ĐTV" (trong các cuộc gọi bị gắn cờ/phàn nàn)</h3>
+    <div class="note">Xếp theo thứ tự giảm dần · n = số cuộc gọi bị gắn cờ phân tích trong tháng 6/2026</div>
+    <div class="barchart" id="chart-unhappy"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--critical)"></span>≥ 25% — mức báo động</span>
+      <span><span class="dot" style="background:var(--serious)"></span>18–25% — cần chú ý</span>
+      <span><span class="dot" style="background:var(--good)"></span>&lt; 18% — ổn định</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tần suất AI gợi ý các chủ đề coaching trọng tâm (% trên tổng số cuộc gọi/ĐTV, tháng 6/2026)</h3>
+    <div class="note">Trích từ cột "Đánh giá từ AI" của 643 cuộc gọi — dùng để so sánh xu hướng tương đối giữa các ĐTV, không phải điểm số tuyệt đối (xem mục 6 — Ghi chú phương pháp)</div>
+    <div class="table-scroll">
+      <table id="table-keywords"></table>
+    </div>
+  </div>
+
+  <h2 id="matrix">2. Ma trận lịch sử đào tạo/coaching 2025</h2>
+  <div class="card">
+    <div class="table-scroll">
+      <table id="table-matrix"></table>
+    </div>
+    <div class="note" style="margin-top:10px;">Ô màu cam = có ghi nhận lỗi cụ thể trong đợt đó · Ô vàng = có buổi coaching 1-kèm-1 riêng (ngoài 3 đợt lớp chính thức) · Ô xám = không có dữ liệu/không áp dụng</div>
+  </div>
+
+  <h2 id="chuacaithien">3. Nhóm đã đào tạo nhiều đợt (2025) nhưng chưa cải thiện rõ</h2>
+
+  <details class="agent" open>
+    <summary>Trần Thị Minh Thiện (MN) — 2 đợt 2025 · lỗi "chưa chủ động xin lỗi KH" tái diễn <span class="chev">▸</span></summary>
+    <div class="agent-body">
+      <div class="stat-row">
+        <div class="stat"><div class="n">70</div><div class="l">cuộc gọi bị gắn cờ 6/2026</div></div>
+        <div class="stat"><div class="n">18,6%</div><div class="l">KH không hài lòng với ĐTV</div></div>
+        <div class="stat"><div class="n">52,9%</div><div class="l">AI gợi ý "xin lỗi" / cuộc gọi</div></div>
+        <div class="stat"><div class="n">2/3</div><div class="l">đợt đào tạo 2025 bị nhắc lỗi</div></div>
+      </div>
+
+      <h4>Lịch sử 2025</h4>
+      <div class="quote">Đợt 1 (04/2025): <b>"ĐTV chưa chủ động xin lỗi KH ngay khi KH phản ánh, bức xúc, không hài lòng về các vấn đề vướng mắc khi sử dụng DV của VNPT"</b></div>
+      <div class="quote">Đợt 2 (05/2025): <b>"ĐTV không xin lỗi khi KH phản ánh, bức xúc..."</b> — cùng chủ đề, lặp lại nguyên văn. Đồng thời: "ĐTV có nhiều bước xử lý thông tin thừa dẫn đến kéo dài cuộc gọi không cần thiết".</div>
+      <div class="quote">Hồ sơ ca 08/2025 (khiếu nại cước của một khách hàng): ĐTV tranh luận kéo dài về mốc thời gian hợp đồng, không nói lời xin lỗi khi KH bức xúc; AI đánh giá: <i>"Điện thoại viên cần nắm bắt rõ hơn về thông tin hợp đồng… cần duy trì thái độ tích cực khi đối mặt khách hàng khó tính… nên tập trung lắng nghe thay vì ngắt lời khách hàng."</i></div>
+
+      <h4>Hiện trạng 6/2026</h4>
+      <div class="quote">Cuộc gọi ví dụ: <i>"Điện thoại viên cần chủ động kiểm tra lịch sử yêu cầu của khách hàng thay vì cho rằng khách hàng quên… nên hỏi lại khách hàng có cần hỗ trợ thêm không trước khi kết thúc cuộc gọi."</i> — vẫn là dạng lỗi thiếu chủ động xác nhận/xin lỗi, cùng bản chất với 2025.</div>
+      <p>Tỷ lệ AI gợi ý "xin lỗi" (52,9%) và "ngắt lời" (18,6%) đều thuộc nhóm cao nhất trong 9 ĐTV → đúng 2 chủ đề đã học 2 đợt vẫn là điểm yếu chính.</p>
+
+      <h4>Phân loại: <span class="badge badge-serious">Chưa cải thiện</span></h4>
+
+      <h4>Đề xuất coaching 7/2026</h4>
+      <ul class="plan-list">
+        <li>Coaching 1-kèm-1 30 phút, nghe lại tối thiểu 2 cuộc gọi tháng 6/2026 có gắn cờ "không hài lòng với ĐTV", yêu cầu Thiện tự xác định điểm lẽ ra nên nói lời xin lỗi (tham chiếu công thức <b>4T</b> và mẫu câu <i>"Dạ em xin lỗi vì…, em xin hỗ trợ chị/anh ngay"</i> trong giáo án <i>Kịch bản đào tạo 2025</i>).</li>
+        <li>Bài tập "Xin lỗi chủ động" — ghi lại 5 tình huống thực tế trong ca trực, chủ động chèn câu xin lỗi trong 10 giây đầu khi phát hiện KH bức xúc.</li>
+        <li>Dùng công cụ <b>Vòng tròn Kiểm soát</b> cho đúng tình huống lặp của Thiện: "KH tranh luận về mốc thời gian hợp đồng" — xác định phần Chấp nhận (không đổi được lịch sử hệ thống) / Ảnh hưởng (giải thích rõ, xin lỗi) / Kiểm soát (giọng điệu, tốc độ nói) để tránh sa vào tranh luận kéo dài.</li>
+        <li>Mốc theo dõi: kiểm tra lại tỷ lệ AI gợi ý "xin lỗi" trong log tháng 7/2026, mục tiêu giảm xuống dưới 40%.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="agent">
+    <summary>Đinh Thị Thảo (MB) — 2 đợt 2025 · lỗi ngắt lời/nói trống không, chỉ số 6/2026 xấu nhất trong nhóm có lịch sử <span class="chev">▸</span></summary>
+    <div class="agent-body">
+      <div class="stat-row">
+        <div class="stat"><div class="n">100</div><div class="l">cuộc gọi bị gắn cờ 6/2026</div></div>
+        <div class="stat"><div class="n">27,0%</div><div class="l">KH không hài lòng với ĐTV — cao nhất nhóm có lịch sử</div></div>
+        <div class="stat"><div class="n">51,0%</div><div class="l">AI gợi ý "xin lỗi" / cuộc gọi</div></div>
+        <div class="stat"><div class="n">2/3</div><div class="l">đợt đào tạo 2025 bị nhắc lỗi</div></div>
+      </div>
+
+      <h4>Lịch sử 2025</h4>
+      <div class="quote">Đợt 1 (04/2025): <b>"ĐTV sử dụng nhiều từ ngữ không phù hợp; nói trống không với KH; chen lời KH"</b></div>
+      <div class="quote">Đợt 2 (05/2025): <b>"ĐTV lưu ý tránh chen ngang, nói tranh, ngắt lời KH mà không xin phép"</b> — cùng chủ đề "ngắt lời". Ghi chú bổ sung của giám sát: <i>"ĐTV gằng giọng, chưa xin lỗi chủ động KH"</i>.</div>
+      <div class="quote">Hồ sơ ca chi tiết (coaching 19/05/2025, KH lớn tuổi hỏi thông tin thuê bao): transcript thực tế cho thấy ĐTV liên tục ngắt lời KH ("Em đang hỏi hỏi tên ạ" — lặp 3 lần khi KH đang nói), giọng gằn — khiến KH phản ứng: <i>"nói nôm nói na làm gì cho nó nhọc người ra"</i>, <i>"các em mới vớ va vớ vẩn"</i>. Giám sát ghi chú tại chỗ: <i>"ĐTV không lắng nghe KH, cắt lời KH"</i>, và gợi ý câu thay thế: <i>"Dạ Em xin phép được hỏi thêm thông tin là tên của Chủ thuê bao là gì ạ?"</i></div>
+
+      <h4>Hiện trạng 6/2026</h4>
+      <p>Đinh Thị Thảo là người có tỷ lệ KH "không hài lòng với ĐTV" <b>cao nhất</b> trong số 5 ĐTV có hồ sơ đào tạo 2025 (27,0%, chỉ đứng sau Quế Anh trong toàn bộ 9 người). Tỷ lệ AI gợi ý "xin lỗi" cũng cao nhất nhóm (51,0%). Tỷ lệ gợi ý "ngắt lời" (14,0%) không phải cao nhất tuyệt đối nhưng vẫn ở mức đáng kể, cho thấy hành vi ngắt lời/gằn giọng được huấn luyện 2 đợt (04 &amp; 05/2025) chưa được khắc phục triệt để, và vấn đề "chưa xin lỗi chủ động" (được flag bổ sung ở đợt 2) nay là điểm yếu nổi bật nhất.</p>
+
+      <h4>Phân loại: <span class="badge badge-critical">Chưa cải thiện — ưu tiên cao trong nhóm có lịch sử đào tạo</span></h4>
+
+      <h4>Đề xuất coaching 7/2026</h4>
+      <ul class="plan-list">
+        <li>Nghe lại chính cuộc gọi 19/05/2025 cùng Thảo, chỉ ra cụ thể 3 lần ngắt lời liên tiếp và tác động (KH cao giọng, buông lời khó nghe) — dùng chính transcript làm ca học thay vì lý thuyết chung chung.</li>
+        <li>Luyện "kỹ năng ngắt lời lịch sự" theo đúng mẫu câu giám sát đã gợi ý: <i>"Dạ Em xin phép được hỏi thêm thông tin…"</i> — lặp lại 10 lần trong buổi coaching đến khi thành phản xạ.</li>
+        <li>Ưu tiên bài tập "5 chữ Dạ" và câu xin lỗi chủ động 4T (theo giáo án <i>Kịch bản đào tạo 2025</i>, mục Ứng dụng công thức 3N) — vì đây là lỗi bổ sung ở đợt 2 chưa được xử lý dứt điểm.</li>
+        <li>Do đây là ca có tỷ lệ bất mãn cao nhất trong nhóm đã đào tạo, đề xuất giám sát trực tiếp nghe live 3-5 cuộc/tuần trong tháng 7/2026 thay vì chỉ đánh giá cuối tháng.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="agent">
+    <summary>Đặng Thị Thu Thủy (MN) — 2 đợt 2025 · lỗi "thiếu đồng cảm" tái diễn đúng trọng tâm <span class="chev">▸</span></summary>
+    <div class="agent-body">
+      <div class="stat-row">
+        <div class="stat"><div class="n">104</div><div class="l">cuộc gọi bị gắn cờ 6/2026 — nhiều nhất nhóm</div></div>
+        <div class="stat"><div class="n">20,2%</div><div class="l">KH không hài lòng với ĐTV</div></div>
+        <div class="stat"><div class="n">24,0%</div><div class="l">AI gợi ý "đồng cảm" / cuộc gọi — cao nhất nhóm</div></div>
+        <div class="stat"><div class="n">2/3</div><div class="l">đợt đào tạo 2025 bị nhắc lỗi</div></div>
+      </div>
+
+      <h4>Lịch sử 2025</h4>
+      <div class="quote">Đợt 1 (04/2025): <b>"ĐTV thiếu sự đồng cảm với KH, ĐTV không cảm ơn/xin lỗi KH sau khi KH chờ máy"</b></div>
+      <div class="quote">Đợt 3 (10/2025 — chuyên đề đồng cảm &amp; xử lý tình huống khó): <b>"Thiếu nhiệt tình, thờ ơ, không đồng cảm với KH, hướng dẫn sơ sài"</b> — đáng chú ý: đây là lớp được thiết kế đặc biệt để khắc phục đúng vấn đề của Thủy, nhưng nhận xét sau đợt 3 vẫn là cùng một chủ đề.</div>
+      <p class="note">Thủy không có hồ sơ ca chi tiết 2025-08 (chỉ 5/9 ĐTV có), nên không có transcript minh hoạ trực tiếp — bằng chứng dựa trên 2 lần nhận xét chính thức + số liệu 6/2026.</p>
+
+      <h4>Hiện trạng 6/2026</h4>
+      <div class="quote">Ví dụ AI gợi ý: <i>"Sử dụng cụm từ cảm thông như 'Em rất tiếc khi anh chưa hài lòng'… 'Em xin lỗi vì sự bất tiện này'"</i> — lặp lại đúng khoảng trống đã nêu từ đợt 1 &amp; đợt 3.</div>
+      <p>Thủy có tỷ lệ AI gợi ý "đồng cảm" cao nhất trong toàn bộ 9 ĐTV (24,0%, đồng hạng với Đinh Thị Thảo), đúng bằng đối tượng mà lớp chuyên đề tháng 10/2025 nhắm tới — cho thấy nội dung đã học chưa chuyển hoá thành hành vi thực tế.</p>
+
+      <h4>Phân loại: <span class="badge badge-serious">Chưa cải thiện</span></h4>
+
+      <h4>Đề xuất coaching 7/2026</h4>
+      <ul class="plan-list">
+        <li>Vì đã học đúng lớp chuyên đề "đồng cảm và xử lý tình huống khó" (10/2025) mà chưa chuyển hoá, nên chuyển từ đào tạo lớp sang <b>coaching 1-kèm-1 theo cuộc gọi thật</b>: mỗi tuần chọn 1 cuộc gọi có gắn cờ, cùng Thủy viết lại câu mở đầu/phản hồi theo mẫu 5 chữ Dạ + công thức 3N (Ngưng - Nghe - Nói) trong giáo án.</li>
+        <li>Bài tập nhận diện cảm xúc KH qua giọng nói (phần "Nhận diện cảm xúc của khách hàng và của mình" trong giáo án) — vì thiếu đồng cảm thường bắt nguồn từ việc không nhận diện được cảm xúc KH trước khi phản hồi.</li>
+        <li>Đặt mục tiêu định lượng: giảm tỷ lệ AI gợi ý "đồng cảm" từ 24% xuống dưới 15% trong log tháng 8/2026.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="agent">
+    <summary>Bùi Thị Kim Anh (MN) — coaching sâu nhất trong 5 người, nhưng lỗi xin lỗi/ngắt lời vẫn còn <span class="chev">▸</span></summary>
+    <div class="agent-body">
+      <div class="stat-row">
+        <div class="stat"><div class="n">62</div><div class="l">cuộc gọi bị gắn cờ 6/2026</div></div>
+        <div class="stat"><div class="n">21,0%</div><div class="l">KH không hài lòng với ĐTV</div></div>
+        <div class="stat"><div class="n">51,6%</div><div class="l">AI gợi ý "xin lỗi" — cao thứ 2/9</div></div>
+        <div class="stat"><div class="n">17,7%</div><div class="l">AI gợi ý "ngắt lời" — cao thứ 3/9</div></div>
+      </div>
+
+      <h4>Lịch sử 2025</h4>
+      <div class="quote">Đợt 3 (10/2025): <b>"KTV không sử dụng câu hỏi rõ ràng để xác định chính xác yêu cầu KH, xác định vấn đề chậm; không dùng mẫu câu chờ máy; không xưng danh số khi nhận cuộc gọi transfer"</b></div>
+      <p>Đợt 2 được đánh dấu "x" (không có ghi nhận lỗi cụ thể), nhưng Kim Anh là người được coaching <b>chi tiết nhất</b> trong 5 hồ sơ 2025: buổi coaching 18/08/2025 liệt kê đầy đủ 7 lỗi cụ thể kèm câu sửa mẫu — thiếu xin lỗi mở đầu, câu hỏi mang hàm ý đổ lỗi cho KH ("Ban đầu mình có cho ai mượn số điện thoại này không?"), giải thích dễ gây hiểu lầm, thu thập thiếu dữ liệu, chưa cam kết SLA, <b>ngắt lời/lạc nhịp khi KH dồn cảm xúc</b>, kết thúc thiếu chốt trách nhiệm. Ngoài ra còn có ghi chú đợt 06/2025 từ đồng nghiệp/giám sát: "chưa tắt míc lúc kiểm tra", "chưa chủ động xin lỗi KH".</p>
+
+      <h4>Hiện trạng 6/2026</h4>
+      <p>Dù là ca được đầu tư coaching kỹ nhất (7 lỗi + câu mẫu sửa cụ thể), Kim Anh vẫn thuộc nhóm có tỷ lệ AI gợi ý "xin lỗi" cao thứ 2 (51,6%) và "ngắt lời" cao thứ 3 (17,7%) trong 9 người — đúng 2 lỗi trọng tâm đã được chỉ ra chi tiết tháng 8/2025.</p>
+
+      <h4>Phân loại: <span class="badge badge-serious">Chưa cải thiện đầy đủ dù đã coaching sâu — cần đổi phương pháp</span></h4>
+
+      <h4>Đề xuất coaching 7/2026</h4>
+      <ul class="plan-list">
+        <li>Vì coaching lý thuyết chi tiết (bảng lỗi + câu mẫu) đã không đủ để thay đổi hành vi, chuyển sang <b>đóng vai thực hành trực tiếp</b> (phần "Thực hành" trong giáo án Kịch bản đào tạo — đóng vai theo kịch bản cuộc gọi chưa tốt, sửa lại câu chữ giao tiếp trên cuộc thực tế) thay vì chỉ đọc bảng phân tích.</li>
+        <li>Áp dụng đúng câu mẫu đã soạn sẵn cho Kim Anh từ 08/2025: mở đầu luôn có <i>"Dạ em xin lỗi vì chị đã phản ánh nhiều lần…"</i>; khi KH dồn cảm xúc dùng <i>"Dạ em hiểu bức xúc của chị. Cho em xin 30 giây tóm tắt và hướng xử lý ngay giúp chị nhé…"</i> — đưa 2 câu này thành thẻ nhắc (cue card) dán tại chỗ ngồi.</li>
+        <li>Giám sát chấm điểm riêng 2 tiêu chí "có câu xin lỗi trong 30 giây đầu" và "không ngắt lời KH quá 1 lần/cuộc" trong 2 tuần đầu tháng 7/2026, phản hồi ngay trong ca trực thay vì cuối tháng.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 id="thanhcong">4. Ca thành công — đào tạo có hiệu quả khi theo sát</h2>
+  <details class="agent" open>
+    <summary>Đường Phương Thảo (MB) — bị nhắc ở cả 3 đợt 2025, nay là chỉ số tốt nhất toàn nhóm 9 người <span class="chev">▸</span></summary>
+    <div class="agent-body">
+      <div class="stat-row">
+        <div class="stat"><div class="n">54</div><div class="l">cuộc gọi bị gắn cờ 6/2026</div></div>
+        <div class="stat"><div class="n">14,8%</div><div class="l">KH không hài lòng với ĐTV — thấp nhất 9 người</div></div>
+        <div class="stat"><div class="n">3,7%</div><div class="l">AI gợi ý "ngắt lời" — thấp nhất 9 người</div></div>
+        <div class="stat"><div class="n">5,6%</div><div class="l">AI gợi ý "đồng cảm" — thấp nhất 9 người</div></div>
+      </div>
+
+      <h4>Lịch sử 2025 — bị nhắc ở cả 3 đợt</h4>
+      <div class="quote">Đợt 1 (04/2025): "ĐTV ít dùng từ đệm lịch sự 'vui lòng', 'dạ/ạ' khi giao tiếp với KH"</div>
+      <div class="quote">Đợt 2 (05/2025): "ĐTV trao đổi tiếp nhận nhập phản ánh không đúng quy định…"</div>
+      <div class="quote">Đợt 3 (10/2025): "ĐTV chưa tập trung, trả lời KH dài dòng; chưa chủ động xin lỗi KH; đôi lúc dùng ngôn ngữ không phù hợp, còn đôi co khi trao đổi KH"</div>
+
+      <h4>Bằng chứng chuyển biến — hồ sơ ca coaching 19/05/2025</h4>
+      <p>Transcript thực tế cho thấy Thảo đã áp dụng khá tốt kỹ năng được huấn luyện: giọng rõ ràng mạch lạc, xưng danh số đầy đủ ngay đầu cuộc gọi, chủ động nói <i>"Thế thì em xin lỗi là trên hệ thống của em lại chưa nhìn thấy thông tin anh đóng trước…"</i> khi phát hiện sai lệch dữ liệu — giám sát ghi nhận tại chỗ: <i>"Xin lỗi chủ động rất tốt"</i>, <i>"không dùng từ KHÔNG = CHƯA"</i>. Vẫn còn 1 lần ngắt lời cuối cuộc gọi khi KH nóng giận ("cắt lời KH"), cho thấy còn dư địa cải thiện nhưng đã tiến bộ rõ so với các đợt trước.</p>
+
+      <h4>Hiện trạng 6/2026 — chỉ số tốt nhất toàn bộ 9 ĐTV</h4>
+      <p>Đến tháng 6/2026, Đường Phương Thảo có tỷ lệ KH "không hài lòng với ĐTV" thấp nhất (14,8%), tỷ lệ AI gợi ý "ngắt lời" và "đồng cảm" đều thấp nhất trong toàn bộ 9 người — tốt hơn cả nhóm không hề có lịch sử đào tạo. Đây là bằng chứng rõ ràng nhất trong bộ dữ liệu cho thấy <b>đào tạo lặp lại có tác dụng khi ĐTV thực sự áp dụng</b>, và nên được dùng làm ví dụ tham chiếu khi coaching các ĐTV khác.</p>
+
+      <h4>Phân loại: <span class="badge badge-good">Đã cải thiện rõ rệt</span></h4>
+
+      <h4>Đề xuất 7/2026</h4>
+      <ul class="plan-list">
+        <li>Không cần đào tạo lại; duy trì theo dõi định kỳ hàng tháng để giữ phong độ.</li>
+        <li>Cân nhắc mời Thảo chia sẻ kinh nghiệm ứng dụng công thức xin lỗi 4T trong buổi coaching nhóm tháng 7/2026 — đặc biệt hữu ích cho Kim Anh và Đinh Thị Thảo (cùng vướng lỗi ngắt lời).</li>
+        <li>Nhắc nhẹ 1 điểm còn sót: tránh cắt lời KH khi KH đang ở đỉnh điểm cảm xúc — luyện thêm kỹ thuật "im lặng tích cực" 2-3 giây trước khi phản hồi.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 id="khan">5. Ca ưu tiên khẩn — tách riêng khỏi mẫu "đào tạo nhiều đợt"</h2>
+  <details class="agent" open>
+    <summary>Nguyễn Thị Quế Anh (MB) — đã coaching riêng 08/2025, nay là chỉ số kém nhất toàn bộ 9 ĐTV + sự cố mới 7/2026 <span class="chev">▸</span></summary>
+    <div class="agent-body">
+      <div class="stat-row">
+        <div class="stat"><div class="n">54</div><div class="l">cuộc gọi bị gắn cờ 6/2026</div></div>
+        <div class="stat"><div class="n">27,8%</div><div class="l">KH không hài lòng với ĐTV — cao nhất toàn bộ 9 người</div></div>
+        <div class="stat"><div class="n">57,4%</div><div class="l">AI gợi ý "xin lỗi" — cao nhất toàn bộ 9 người</div></div>
+      </div>
+      <p class="note">Lưu ý: Quế Anh <b>không</b> có mặt rõ ràng ở 2/3 đợt lớp chính thức 2025 (đợt 2 đánh dấu "x", đợt 1 &amp; 3 không có ghi nhận trong sheet tổng hợp) — nên không thuộc đúng mẫu "đào tạo nhiều đợt chính thức". Tuy nhiên cô có 1 buổi <b>coaching 1-kèm-1 riêng</b> ngày 18-19/08/2025, và một sự cố mới được ghi nhận 09/07/2026 — vì vậy xếp thành mục riêng thay vì gộp vào nhóm "chưa cải thiện sau đào tạo lớp" hay nhóm "chưa có dữ liệu".</p>
+
+      <h4>Coaching riêng 08/2025</h4>
+      <p>Buổi coaching phân tích 1 cuộc gọi cụ thể (KH trường mầm non, khiếu nại dư nợ). Điểm tốt: mở đầu lễ phép, xác nhận thông tin, xin phép giữ máy. Điểm cần sửa được giám sát ghi rõ:</p>
+      <div class="quote">"Cách diễn đạt có chỗ thiếu sự đồng cảm" — ví dụ thực tế: <i>"Có thể là vì tiền chưa về"</i> → gợi ý sửa: <i>"Dạ em hiểu chị khó chịu vì đã thanh toán rồi mà vẫn bị khóa. Có thể do hệ thống chưa cập nhật, em sẽ báo lại ngay để hỗ trợ chị."</i></div>
+      <div class="quote">"Chưa tận dụng hết 5 chữ Dạ" — có nhiều "Dạ" nhưng thiếu "Dạ em hiểu" và "Dạ em xin lỗi".</div>
+
+      <h4>Sự cố mới 09/07/2026</h4>
+      <div class="quote">Ghi nhận trực tiếp trong sheet tổng hợp: <i>"ĐTV chưa trả lời đúng trọng tâm KH, lan man… ĐTV chưa thể hiện sự cảm thông, chia sẻ với khách hàng, đôi co KH, tranh ngang lời KH [tại phút] 6:34 và 8:32"</i> → khách hàng không hài lòng, tổ chăm sóc phải chủ động liên hệ lại xin lỗi khách hàng thay ĐTV.</div>
+      <p>Đây chính xác là cùng nhóm hành vi (thiếu đồng cảm, tranh cãi với KH) đã được coaching riêng gần 1 năm trước (08/2025) — cho thấy buổi coaching 1-kèm-1 trước đó không đủ để tạo thay đổi bền vững, và vấn đề đang có xu hướng nặng hơn (từ "thiếu đồng cảm trong cách diễn đạt" sang "đôi co, tranh ngang lời KH" khiến KH phải được tổ chăm sóc xin lỗi thay).</p>
+
+      <h4>Phân loại: <span class="badge badge-critical">Ưu tiên khẩn cấp — đã coaching riêng nhưng tái diễn và có xu hướng nặng hơn</span></h4>
+
+      <h4>Đề xuất coaching 7/2026</h4>
+      <ul class="plan-list">
+        <li>Can thiệp ngay trong tháng 7/2026, không chờ chu kỳ đánh giá tháng — vì đây là người có chỉ số xấu nhất toàn bộ 9 ĐTV và vừa có sự cố phải xin lỗi khách hộ.</li>
+        <li>Coaching 1-kèm-1 với giám sát trực tiếp (không giao lại cho lớp chung), nghe lại đúng cuộc gọi 09/07/2026 phút 6:34 và 8:32, phân tích tại sao lại "tranh ngang lời KH" ở 2 thời điểm đó.</li>
+        <li>Kiểm tra xem buổi coaching 08/2025 có được ghi nhận/theo dõi định kỳ sau đó không — nếu không, đây có thể là vấn đề về quy trình theo dõi sau coaching (theo dõi 1 lần rồi bỏ), không chỉ là vấn đề cá nhân của Quế Anh. Đề xuất thiết lập lịch tái kiểm tra 2 tuần/lần trong 2 tháng sau mỗi buổi coaching riêng.</li>
+        <li>Rà soát khối lượng công việc/áp lực ca trực của Quế Anh giai đoạn 6-7/2026 — vì mức độ xấu đi so với 08/2025 (từ thiếu đồng cảm nhẹ sang đôi co/tranh cãi) đôi khi phản ánh yếu tố ngoài kỹ năng (quá tải, mệt mỏi) chứ không chỉ là chưa được đào tạo đúng.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 id="theodoi">6. Nhóm không có hồ sơ đào tạo 2025 — cần theo dõi/điều tra thêm</h2>
+  <div class="card">
+    <p>3 ĐTV này không xuất hiện trong bất kỳ đợt đào tạo hay hồ sơ coaching 2025 nào được lưu trữ. Không thể kết luận "chưa cải thiện" vì không có gì để so sánh — nhưng số liệu 6/2026 cho thấy mức độ ưu tiên khác nhau rõ rệt giữa 3 người.</p>
+    <table>
+      <thead><tr><th>ĐTV</th><th class="num">KH không hài lòng với ĐTV</th><th>Ghi chú</th><th>Đề xuất</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Trần Thị Kim Loan</b> (MN)</td>
+          <td class="num">26,9%</td>
+          <td>Cao thứ 3/9 toàn bộ, nhưng tỷ lệ AI gợi ý "xin lỗi" lại <b>thấp nhất</b> (21,2%) — gợi ý nguyên nhân bất mãn KH có thể không phải do thái độ mà do nghiệp vụ/xử lý chậm. Đồng nghiệp (ghi chú của Bùi Thị Kim Anh trong sheet tổng hợp) từng nhận xét: "Trần Loan thì giao tiếp cũng kém, cách giao tiếp thiếu chuyên nghiệp".</td>
+          <td>Nghe mẫu 3-5 cuộc gọi "không hài lòng" của Loan để xác định nguyên nhân gốc rễ (nghiệp vụ hay giao tiếp) trước khi xếp lớp — tránh đào tạo sai trọng tâm.</td>
+        </tr>
+        <tr>
+          <td><b>Cao Thị Minh Tâm</b> (MN)</td>
+          <td class="num">20,0%</td>
+          <td>Tỷ lệ AI gợi ý "ngắt lời" <b>cao nhất</b> toàn bộ 9 người (20,0%). Đồng nghiệp từng ghi chú Minh Tâm thiên về "chủ yếu nghiệp vụ" hơn giao tiếp.</td>
+          <td>Đưa vào diện theo dõi lỗi "ngắt lời" — có thể ghép chung nhóm thực hành với Kim Anh/Đinh Thảo (cùng vấn đề) trong buổi coaching nhóm 7/2026.</td>
+        </tr>
+        <tr>
+          <td><b>Hà Thị Thục Yến</b> (MB)</td>
+          <td class="num">15,2%</td>
+          <td>Thấp thứ 2/9, gần với mức của Đường Phương Thảo (ca tốt nhất).</td>
+          <td>Không cần can thiệp; theo dõi định kỳ như bình thường.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="chuongtrinh">7. Chương trình đào tạo đề xuất — Quý 3/2026 (7-9/2026)</h2>
+  <div class="card">
+    <p><b>Căn cứ xây dựng:</b> kết quả phân tích ở mục 1-6 trên, đối chiếu với khung nội dung "Đề xuất đào tạo tháng 7/2026" đơn vị đã phác thảo cho Trần Thị Minh Thiện và Đinh Thị Thảo trong sheet <code>07.2026</code> (phân bổ 80% kỹ năng / 20% nghiệp vụ), và giáo án <i>Kịch bản đào tạo 2025</i> đã dùng cho 3 đợt trước — mở rộng áp dụng có điều chỉnh cho toàn bộ 9 ĐTV theo đúng nhóm ưu tiên đã xác định.</p>
+
+    <h3>7.1 Phân nhóm đối tượng</h3>
+    <table>
+      <thead><tr><th>Nhóm</th><th>Thành viên</th><th>Hình thức chính</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-critical">A — Khẩn cấp</span></td><td>Nguyễn Thị Quế Anh</td><td>Coaching 1-kèm-1 với giám sát trực tiếp, bắt đầu ngay tuần 1 tháng 7</td></tr>
+        <tr><td><span class="badge badge-serious">B — Chưa cải thiện</span></td><td>Đinh Thị Thảo, Trần Thị Minh Thiện, Đặng Thị Thu Thủy, Bùi Thị Kim Anh</td><td>Coaching theo cuộc gọi thật hàng tuần + lớp nhóm nhỏ theo đúng kỹ năng còn yếu</td></tr>
+        <tr><td><span class="badge badge-warning">C — Cần theo dõi</span></td><td>Cao Thị Minh Tâm, Trần Thị Kim Loan</td><td>Nghe mẫu cuộc gọi để xác định nguyên nhân gốc rễ trước, sau đó xếp lớp phù hợp</td></tr>
+        <tr><td><span class="badge badge-good">D — Ổn định / mentor</span></td><td>Đường Phương Thảo, Hà Thị Thục Yến</td><td>Theo dõi định kỳ; Đường Phương Thảo tham gia với vai trò chia sẻ kinh nghiệm (mentor đồng nghiệp)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 Khung chương trình 3 giai đoạn</h3>
+    <ul class="plan-list">
+      <li><b>Giai đoạn 1 — Tuần 1-2/7/2026 (Can thiệp khẩn + chẩn đoán):</b> Coaching 1-kèm-1 cho nhóm A và B dựa trên chính cuộc gọi thật tháng 6/2026 của từng người (đã có ví dụ cụ thể ở mục 3 &amp; 5). Với nhóm C, giám sát nghe mẫu 3-5 cuộc gọi mỗi người để phân loại nguyên nhân (kỹ năng giao tiếp hay nghiệp vụ) trước khi quyết định nội dung lớp.</li>
+      <li><b>Giai đoạn 2 — Tuần 3-4/7/2026 (Lớp kỹ năng theo module, nhóm nhỏ 3-4 người):</b> Tái sử dụng nội dung giáo án <i>Kịch bản đào tạo 2025</i> nhưng rút gọn, mỗi lớp chỉ tập trung đúng 1 module trọng tâm thay vì dạy toàn bộ chương trình — xem chi tiết 7.3.</li>
+      <li><b>Giai đoạn 3 — Tháng 8-9/2026 (Theo dõi &amp; củng cố):</b> Đo lại 2 chỉ số chính (tỷ lệ "không hài lòng với ĐTV" và tần suất từ khoá lỗi trong log AI) theo chu kỳ 2 tuần/lần cho nhóm A &amp; B; báo cáo so sánh trước/sau vào cuối tháng 9/2026.</li>
+    </ul>
+
+    <h3>7.3 Module nội dung theo kỹ năng (ghép nhóm theo đúng lỗi còn tồn tại)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Module</th><th>Học viên</th><th>Nội dung cốt lõi (trích giáo án Kịch bản đào tạo 2025)</th><th>Thời lượng đề xuất</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>M1 — Xin lỗi chủ động &amp; công thức 4T</b></td>
+            <td>Trần Thị Minh Thiện, Bùi Thị Kim Anh, Nguyễn Thị Quế Anh</td>
+            <td>Công thức "Xin lỗi – Thừa nhận cảm xúc – Đưa giải pháp – Cảm ơn"; 5 chữ Dạ; luyện chèn câu xin lỗi trong 10-30 giây đầu khi nhận diện KH bức xúc</td>
+            <td>60 phút + đóng vai 30 phút</td>
+          </tr>
+          <tr>
+            <td><b>M2 — Ngắt lời lịch sự &amp; lắng nghe chủ động</b></td>
+            <td>Đinh Thị Thảo, Bùi Thị Kim Anh, Cao Thị Minh Tâm</td>
+            <td>Kỹ năng đặt câu hỏi 3 tầng; mẫu câu "Dạ Em xin phép được hỏi thêm…"; thực hành không ngắt lời quá 1 lần/cuộc</td>
+            <td>45 phút + thực hành theo cặp 30 phút</td>
+          </tr>
+          <tr>
+            <td><b>M3 — Nhận diện cảm xúc &amp; đồng cảm (công thức 3N)</b></td>
+            <td>Đặng Thị Thu Thủy, Nguyễn Thị Quế Anh</td>
+            <td>Ngưng – Nghe – Nói; bánh xe cảm xúc Plutchik; chuyển hoá câu trả lời khô khan thành câu có yếu tố đồng cảm</td>
+            <td>60 phút + thực hành 30 phút</td>
+          </tr>
+          <tr>
+            <td><b>M4 — Chẩn đoán nghiệp vụ vs. giao tiếp</b></td>
+            <td>Trần Thị Kim Loan, Cao Thị Minh Tâm</td>
+            <td>Rà soát cùng giám sát để xác định lỗi bất mãn KH đến từ nghiệp vụ (tra cứu, xử lý chậm) hay thái độ — chưa xếp lớp cụ thể tới khi có kết quả chẩn đoán</td>
+            <td>30 phút/người (1-kèm-1)</td>
+          </tr>
+          <tr>
+            <td><b>M5 — Chia sẻ kinh nghiệm điển hình</b></td>
+            <td>Toàn bộ 9 người, dẫn dắt bởi Đường Phương Thảo</td>
+            <td>Case thực tế cách áp dụng "xin lỗi chủ động" và "dạ/ạ" hiệu quả — theo đúng minh chứng cải thiện đã nêu ở mục 4</td>
+            <td>30 phút (buổi chung toàn nhóm)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.4 Chỉ số đo lường thành công (KPI, đối chiếu lại vào cuối tháng 9/2026)</h3>
+    <ul class="findings">
+      <li>Tỷ lệ khách hàng "không hài lòng với ĐTV" của nhóm A &amp; B giảm về dưới 18% (mức hiện tại của nhóm ổn định).</li>
+      <li>Tần suất AI gợi ý "xin lỗi" giảm dưới 40%/cuộc gọi cho nhóm M1; tần suất gợi ý "ngắt lời" giảm dưới 10% cho nhóm M2; tần suất gợi ý "đồng cảm" giảm dưới 15% cho nhóm M3.</li>
+      <li>100% nhóm A &amp; B được nghe lại và phản hồi trực tiếp ít nhất 1 cuộc gọi thật/tuần trong suốt giai đoạn 1-2.</li>
+      <li>Nhóm C có kết luận rõ ràng về nguyên nhân gốc rễ (nghiệp vụ/giao tiếp) trước khi kết thúc giai đoạn 1, tránh xếp lớp sai trọng tâm.</li>
+    </ul>
+  </div>
+
+  <h2 id="phuongphap">8. Ghi chú phương pháp &amp; hạn chế dữ liệu</h2>
+  <div class="card">
+    <ul class="findings">
+      <li><b>Nguồn dữ liệu 6/2026:</b> sheet <code>9 ĐTV T6-2026</code> trong file <code>01 De xuat dao tao 2026.xlsx</code> — 643 cuộc gọi. Đây là <b>tập cuộc gọi bị hệ thống gắn cờ vì khách hàng không hài lòng về dịch vụ</b> (không phải mẫu ngẫu nhiên toàn bộ cuộc gọi), nên các chỉ số trong báo cáo phản ánh "cách ĐTV xử lý tình huống khó", không phải chất lượng trung bình mọi cuộc gọi.</li>
+      <li><b>Điểm số AI (0-10) không được dùng làm chỉ số chính:</b> qua kiểm tra, hơn 95% cuộc gọi của mọi ĐTV đều được chấm 9,8-10/10 ở cả 4 tiêu chí — hệ thống chấm điểm AI hiện tại không phân biệt được giữa các ĐTV. Báo cáo này dùng thay thế: (a) tỷ lệ "Hài lòng với ĐTV" do khách hàng đánh giá trực tiếp, và (b) tần suất các từ khoá coaching trọng tâm xuất hiện trong lời khuyên AI, làm tín hiệu định lượng đáng tin hơn.</li>
+      <li><b>Lời khuyên AI mang tính khuôn mẫu (template) khá cao</b> — nhiều cuộc gọi khác nhau nhận được gợi ý gần giống nhau. Vì vậy các trích dẫn định tính trong báo cáo ưu tiên lấy từ hồ sơ coaching 2025 (ghi chú trực tiếp của giám sát/con người trên transcript thật) hơn là lời khuyên AI 2026, vì có độ tin cậy và tính cụ thể cao hơn.</li>
+      <li><b>Các sheet mang tên riêng từng ĐTV trong 9 file <code>2026-06 [Tên].xlsx</code> không được dùng làm nguồn số liệu</b> — kiểm tra cho thấy mỗi sheet này chứa lẫn dữ liệu của nhiều ĐTV khác (không lọc đúng theo tên file), nên có thể gây sai lệch nếu dùng trực tiếp.</li>
+      <li><b>1 giám sát viên (trong hồ sơ Bùi Thị Kim Anh) ghi chú hoài nghi độ chính xác của AI:</b> "AI đánh giá chưa chính xác lắm, vì ĐTV thưa máy nhỏ bị trừ điểm oan, hoặc KH cúp máy trước khi ĐTV kịp chào cũng bị trừ điểm oan" — nên xem điểm/gợi ý AI như tín hiệu tham khảo, cần đối chiếu với đánh giá con người trước khi kết luận về một cá nhân.</li>
+      <li><b>Nguồn giáo án tham chiếu:</b> <code>02 Kich ban dao tao 2025.xlsx</code> (lớp "Nâng cao năng lực giao tiếp với KH khó tính" — công thức 3N, xin lỗi chủ động 4T, 5 chữ Dạ) và <code>03 Vong tron kiem soat.xlsx</code> (công cụ phân loại tình huống Chấp nhận/Ảnh hưởng/Kiểm soát, 20 tình huống mẫu).</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var COL_GOOD = getComputedStyle(document.documentElement).getPropertyValue('--good').trim();
+  var COL_SERIOUS = getComputedStyle(document.documentElement).getPropertyValue('--serious').trim();
+  var COL_CRITICAL = getComputedStyle(document.documentElement).getPropertyValue('--critical').trim();
+
+  var unhappy = [
+    { name: "Nguyễn Thị Quế Anh", pct: 27.8, n: 54 },
+    { name: "Đinh Thị Thảo", pct: 27.0, n: 100 },
+    { name: "Trần Thị Kim Loan", pct: 26.9, n: 52 },
+    { name: "Bùi Thị Kim Anh", pct: 21.0, n: 62 },
+    { name: "Đặng Thị Thu Thủy", pct: 20.2, n: 104 },
+    { name: "Cao Thị Minh Tâm", pct: 20.0, n: 55 },
+    { name: "Trần Thị Minh Thiện", pct: 18.6, n: 70 },
+    { name: "Hà Thị Thục Yến", pct: 15.2, n: 92 },
+    { name: "Đường Phương Thảo", pct: 14.8, n: 54 }
+  ];
+  var maxPct = 30;
+  var chart = document.getElementById('chart-unhappy');
+  unhappy.forEach(function(d) {
+    var color = d.pct >= 25 ? COL_CRITICAL : (d.pct >= 18 ? COL_SERIOUS : COL_GOOD);
+    var row = document.createElement('div');
+    row.className = 'barrow';
+    row.innerHTML =
+      '<div class="label">' + d.name + '</div>' +
+      '<div class="bartrack"><div class="barfill" style="width:' + (d.pct / maxPct * 100) + '%; background:' + color + ';"></div></div>' +
+      '<div class="val">' + d.pct.toFixed(1) + '%</div>';
+    chart.appendChild(row);
+  });
+
+  var kwHeaders = ["ĐTV", "n", "Xin lỗi", "Đồng cảm", "Ngắt lời", "Xác nhận thông tin"];
+  var kwData = [
+    ["Trần Thị Minh Thiện", 70, "52,9%", "20,0%", "18,6%", "17,1%"],
+    ["Đinh Thị Thảo", 100, "51,0%", "24,0%", "14,0%", "15,0%"],
+    ["Đặng Thị Thu Thủy", 104, "44,2%", "24,0%", "13,5%", "13,5%"],
+    ["Đường Phương Thảo", 54, "40,7%", "5,6%", "3,7%", "18,5%"],
+    ["Bùi Thị Kim Anh", 62, "51,6%", "12,9%", "17,7%", "16,1%"],
+    ["Nguyễn Thị Quế Anh", 54, "57,4%", "20,4%", "13,0%", "7,4%"],
+    ["Cao Thị Minh Tâm", 55, "38,2%", "21,8%", "20,0%", "30,9%"],
+    ["Trần Thị Kim Loan", 52, "21,2%", "21,2%", "11,5%", "30,8%"],
+    ["Hà Thị Thục Yến", 92, "38,0%", "16,3%", "9,8%", "14,1%"]
+  ];
+  var tbl = document.getElementById('table-keywords');
+  var thead = document.createElement('thead');
+  var htr = document.createElement('tr');
+  kwHeaders.forEach(function(h, i) {
+    var th = document.createElement('th');
+    th.textContent = h;
+    if (i >= 1) th.className = 'num';
+    htr.appendChild(th);
+  });
+  thead.appendChild(htr);
+  tbl.appendChild(thead);
+  var tbody = document.createElement('tbody');
+  kwData.forEach(function(row) {
+    var tr = document.createElement('tr');
+    row.forEach(function(cell, i) {
+      var td = document.createElement('td');
+      td.textContent = cell;
+      if (i >= 1) td.className = 'num';
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  tbl.appendChild(tbody);
+
+  var matrixAgents = [
+    { name: "Trần Thị Minh Thiện", d1: "issue", d2: "issue", d3: "none", coach: "none" },
+    { name: "Đinh Thị Thảo", d1: "issue", d2: "issue", d3: "none", coach: "coach" },
+    { name: "Đặng Thị Thu Thủy", d1: "issue", d2: "none", d3: "issue", coach: "none" },
+    { name: "Đường Phương Thảo", d1: "issue", d2: "issue", d3: "issue", coach: "coach" },
+    { name: "Bùi Thị Kim Anh", d1: "none", d2: "none", d3: "issue", coach: "coach" },
+    { name: "Nguyễn Thị Quế Anh", d1: "none", d2: "none", d3: "none", coach: "coach" },
+    { name: "Cao Thị Minh Tâm", d1: "none", d2: "none", d3: "none", coach: "none" },
+    { name: "Trần Thị Kim Loan", d1: "none", d2: "none", d3: "none", coach: "none" },
+    { name: "Hà Thị Thục Yến", d1: "none", d2: "none", d3: "none", coach: "none" }
+  ];
+  var cellText = { issue: "Có lỗi", coach: "Coaching riêng", none: "—" };
+  var cellClass = { issue: "cell-issue", coach: "cell-coach", none: "cell-none" };
+  var mtbl = document.getElementById('table-matrix');
+  var mthead = document.createElement('thead');
+  var mhtr = document.createElement('tr');
+  ["ĐTV", "Đợt 1 · 04/2025", "Đợt 2 · 05/2025", "Đợt 3 · 10/2025", "Coaching riêng · 08/2025"].forEach(function(h) {
+    var th = document.createElement('th');
+    th.textContent = h;
+    mhtr.appendChild(th);
+  });
+  mthead.appendChild(mhtr);
+  mtbl.appendChild(mthead);
+  var mtbody = document.createElement('tbody');
+  matrixAgents.forEach(function(a) {
+    var tr = document.createElement('tr');
+    var tdName = document.createElement('td');
+    tdName.textContent = a.name;
+    tr.appendChild(tdName);
+    [a.d1, a.d2, a.d3, a.coach].forEach(function(v) {
+      var td = document.createElement('td');
+      var span = document.createElement('span');
+      span.className = 'matrix-cell ' + cellClass[v];
+      span.textContent = cellText[v];
+      td.appendChild(span);
+      tr.appendChild(td);
+    });
+    mtbody.appendChild(tr);
+  });
+  mtbl.appendChild(mtbody);
+})();
+</script>
+</body>
+</html>
