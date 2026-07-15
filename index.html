@@ -126,6 +126,23 @@
   .toc a { font-size: 0.8rem; padding: 4px 10px; background: var(--page); border: 1px solid var(--border); border-radius: 999px; color: var(--text-primary); text-decoration: none; }
   .toc a:hover { border-color: var(--blue-300); }
   .src { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+  .toc-group-label { width: 100%; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 10px 0 -2px 0; }
+  .toc-group-label:first-child { margin-top: 0; }
+
+  .part-header { margin: 56px 0 24px 0; padding: 22px 24px; background: var(--surface-1); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 10px; }
+  .part-header .part-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); font-weight: 700; margin-bottom: 4px; }
+  .part-header .part-title { font-size: 1.4rem; margin: 0; font-weight: 700; }
+  .part-header .part-desc { color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px; }
+
+  .session-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 14px 0 4px 0; }
+  .session-meta .m-item { background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .session-meta .m-item .l { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 2px; }
+  .session-meta .m-item .v { font-size: 0.9rem; font-weight: 600; }
+
+  table.schedule th, table.schedule td { font-size: 0.85rem; }
+  table.schedule td.time { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+  table.schedule td.dur { white-space: nowrap; color: var(--text-muted); font-size: 0.8rem; }
+  .focus-tag { display: inline-block; padding: 1px 7px; border-radius: 6px; background: var(--blue-100); color: var(--blue); font-size: 0.75rem; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -142,17 +159,28 @@
       <li><b>1 ca thành công rõ rệt:</b> Đường Phương Thảo — bị nhắc ở cả 3 đợt 2025 nhưng đến 6/2026 có chỉ số tốt nhất trong toàn nhóm 9 người (thấp nhất về tỷ lệ khách "không hài lòng với ĐTV", ngắt lời, thiếu đồng cảm). Bằng chứng cho thấy đào tạo có hiệu quả nếu theo sát.</li>
       <li><b>1 ca ưu tiên khẩn, tách riêng khỏi mẫu "đào tạo nhiều đợt":</b> Nguyễn Thị Quế Anh — từng được coaching 1-kèm-1 tháng 8/2025 (không thuộc 3 đợt lớp chính thức), nhưng đến 6/2026 lại là người có chỉ số kém nhất toàn bộ 9 ĐTV, kèm sự cố mới phát sinh 7/2026.</li>
       <li><b>3 ĐTV không có hồ sơ đào tạo 2025:</b> Cao Thị Minh Tâm, Trần Thị Kim Loan, Hà Thị Thục Yến. Trong đó Kim Loan có chỉ số bất mãn khách hàng cao (26,9%) dù chưa từng được đào tạo riêng — cần điều tra nguyên nhân trước khi xếp lớp.</li>
+      <li><b>Từ phân tích trên, 2 kế hoạch bài giảng chi tiết (150 phút/buổi) đã được xây dựng</b> cho đợt can thiệp tháng 7/2026: Ngày 1 — trực tiếp cho 5 ĐTV Miền Nam; Ngày 2 — online cho 4 ĐTV Miền Bắc.</li>
     </ul>
     <div class="toc">
+      <div class="toc-group-label">Phần 1 — Dữ liệu phân tích</div>
       <a href="#tongquan">Tổng quan số liệu</a>
       <a href="#matrix">Ma trận đào tạo 2025</a>
       <a href="#chuacaithien">Nhóm chưa cải thiện</a>
       <a href="#thanhcong">Ca thành công</a>
       <a href="#khan">Ca ưu tiên khẩn</a>
       <a href="#theodoi">Nhóm cần theo dõi</a>
-      <a href="#chuongtrinh">Chương trình đào tạo Q3/2026</a>
       <a href="#phuongphap">Ghi chú phương pháp</a>
+      <div class="toc-group-label">Phần 2 — Ngày 1 (trực tiếp, MN)</div>
+      <a href="#ngay1">Kế hoạch bài giảng Ngày 1</a>
+      <div class="toc-group-label">Phần 3 — Ngày 2 (online, MB)</div>
+      <a href="#ngay2">Kế hoạch bài giảng Ngày 2</a>
     </div>
+  </div>
+
+  <div class="part-header">
+    <div class="part-label">Phần 1 / 3</div>
+    <div class="part-title">Dữ liệu phân tích hiện tại</div>
+    <div class="part-desc">Đối chiếu lịch sử đào tạo/coaching 2025 với hiện trạng chấm điểm EMAS tháng 6/2026 — làm căn cứ xây dựng 2 kế hoạch bài giảng ở Phần 2 &amp; 3.</div>
   </div>
 
   <h2 id="tongquan">1. Tổng quan hiện trạng tháng 6/2026</h2>
@@ -397,77 +425,7 @@
     </table>
   </div>
 
-  <h2 id="chuongtrinh">7. Chương trình đào tạo đề xuất — Quý 3/2026 (7-9/2026)</h2>
-  <div class="card">
-    <p><b>Căn cứ xây dựng:</b> kết quả phân tích ở mục 1-6 trên, đối chiếu với khung nội dung "Đề xuất đào tạo tháng 7/2026" đơn vị đã phác thảo cho Trần Thị Minh Thiện và Đinh Thị Thảo trong sheet <code>07.2026</code> (phân bổ 80% kỹ năng / 20% nghiệp vụ), và giáo án <i>Kịch bản đào tạo 2025</i> đã dùng cho 3 đợt trước — mở rộng áp dụng có điều chỉnh cho toàn bộ 9 ĐTV theo đúng nhóm ưu tiên đã xác định.</p>
-
-    <h3>7.1 Phân nhóm đối tượng</h3>
-    <table>
-      <thead><tr><th>Nhóm</th><th>Thành viên</th><th>Hình thức chính</th></tr></thead>
-      <tbody>
-        <tr><td><span class="badge badge-critical">A — Khẩn cấp</span></td><td>Nguyễn Thị Quế Anh</td><td>Coaching 1-kèm-1 với giám sát trực tiếp, bắt đầu ngay tuần 1 tháng 7</td></tr>
-        <tr><td><span class="badge badge-serious">B — Chưa cải thiện</span></td><td>Đinh Thị Thảo, Trần Thị Minh Thiện, Đặng Thị Thu Thủy, Bùi Thị Kim Anh</td><td>Coaching theo cuộc gọi thật hàng tuần + lớp nhóm nhỏ theo đúng kỹ năng còn yếu</td></tr>
-        <tr><td><span class="badge badge-warning">C — Cần theo dõi</span></td><td>Cao Thị Minh Tâm, Trần Thị Kim Loan</td><td>Nghe mẫu cuộc gọi để xác định nguyên nhân gốc rễ trước, sau đó xếp lớp phù hợp</td></tr>
-        <tr><td><span class="badge badge-good">D — Ổn định / mentor</span></td><td>Đường Phương Thảo, Hà Thị Thục Yến</td><td>Theo dõi định kỳ; Đường Phương Thảo tham gia với vai trò chia sẻ kinh nghiệm (mentor đồng nghiệp)</td></tr>
-      </tbody>
-    </table>
-
-    <h3>7.2 Khung chương trình 3 giai đoạn</h3>
-    <ul class="plan-list">
-      <li><b>Giai đoạn 1 — Tuần 1-2/7/2026 (Can thiệp khẩn + chẩn đoán):</b> Coaching 1-kèm-1 cho nhóm A và B dựa trên chính cuộc gọi thật tháng 6/2026 của từng người (đã có ví dụ cụ thể ở mục 3 &amp; 5). Với nhóm C, giám sát nghe mẫu 3-5 cuộc gọi mỗi người để phân loại nguyên nhân (kỹ năng giao tiếp hay nghiệp vụ) trước khi quyết định nội dung lớp.</li>
-      <li><b>Giai đoạn 2 — Tuần 3-4/7/2026 (Lớp kỹ năng theo module, nhóm nhỏ 3-4 người):</b> Tái sử dụng nội dung giáo án <i>Kịch bản đào tạo 2025</i> nhưng rút gọn, mỗi lớp chỉ tập trung đúng 1 module trọng tâm thay vì dạy toàn bộ chương trình — xem chi tiết 7.3.</li>
-      <li><b>Giai đoạn 3 — Tháng 8-9/2026 (Theo dõi &amp; củng cố):</b> Đo lại 2 chỉ số chính (tỷ lệ "không hài lòng với ĐTV" và tần suất từ khoá lỗi trong log AI) theo chu kỳ 2 tuần/lần cho nhóm A &amp; B; báo cáo so sánh trước/sau vào cuối tháng 9/2026.</li>
-    </ul>
-
-    <h3>7.3 Module nội dung theo kỹ năng (ghép nhóm theo đúng lỗi còn tồn tại)</h3>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>Module</th><th>Học viên</th><th>Nội dung cốt lõi (trích giáo án Kịch bản đào tạo 2025)</th><th>Thời lượng đề xuất</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>M1 — Xin lỗi chủ động &amp; công thức 4T</b></td>
-            <td>Trần Thị Minh Thiện, Bùi Thị Kim Anh, Nguyễn Thị Quế Anh</td>
-            <td>Công thức "Xin lỗi – Thừa nhận cảm xúc – Đưa giải pháp – Cảm ơn"; 5 chữ Dạ; luyện chèn câu xin lỗi trong 10-30 giây đầu khi nhận diện KH bức xúc</td>
-            <td>60 phút + đóng vai 30 phút</td>
-          </tr>
-          <tr>
-            <td><b>M2 — Ngắt lời lịch sự &amp; lắng nghe chủ động</b></td>
-            <td>Đinh Thị Thảo, Bùi Thị Kim Anh, Cao Thị Minh Tâm</td>
-            <td>Kỹ năng đặt câu hỏi 3 tầng; mẫu câu "Dạ Em xin phép được hỏi thêm…"; thực hành không ngắt lời quá 1 lần/cuộc</td>
-            <td>45 phút + thực hành theo cặp 30 phút</td>
-          </tr>
-          <tr>
-            <td><b>M3 — Nhận diện cảm xúc &amp; đồng cảm (công thức 3N)</b></td>
-            <td>Đặng Thị Thu Thủy, Nguyễn Thị Quế Anh</td>
-            <td>Ngưng – Nghe – Nói; bánh xe cảm xúc Plutchik; chuyển hoá câu trả lời khô khan thành câu có yếu tố đồng cảm</td>
-            <td>60 phút + thực hành 30 phút</td>
-          </tr>
-          <tr>
-            <td><b>M4 — Chẩn đoán nghiệp vụ vs. giao tiếp</b></td>
-            <td>Trần Thị Kim Loan, Cao Thị Minh Tâm</td>
-            <td>Rà soát cùng giám sát để xác định lỗi bất mãn KH đến từ nghiệp vụ (tra cứu, xử lý chậm) hay thái độ — chưa xếp lớp cụ thể tới khi có kết quả chẩn đoán</td>
-            <td>30 phút/người (1-kèm-1)</td>
-          </tr>
-          <tr>
-            <td><b>M5 — Chia sẻ kinh nghiệm điển hình</b></td>
-            <td>Toàn bộ 9 người, dẫn dắt bởi Đường Phương Thảo</td>
-            <td>Case thực tế cách áp dụng "xin lỗi chủ động" và "dạ/ạ" hiệu quả — theo đúng minh chứng cải thiện đã nêu ở mục 4</td>
-            <td>30 phút (buổi chung toàn nhóm)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>7.4 Chỉ số đo lường thành công (KPI, đối chiếu lại vào cuối tháng 9/2026)</h3>
-    <ul class="findings">
-      <li>Tỷ lệ khách hàng "không hài lòng với ĐTV" của nhóm A &amp; B giảm về dưới 18% (mức hiện tại của nhóm ổn định).</li>
-      <li>Tần suất AI gợi ý "xin lỗi" giảm dưới 40%/cuộc gọi cho nhóm M1; tần suất gợi ý "ngắt lời" giảm dưới 10% cho nhóm M2; tần suất gợi ý "đồng cảm" giảm dưới 15% cho nhóm M3.</li>
-      <li>100% nhóm A &amp; B được nghe lại và phản hồi trực tiếp ít nhất 1 cuộc gọi thật/tuần trong suốt giai đoạn 1-2.</li>
-      <li>Nhóm C có kết luận rõ ràng về nguyên nhân gốc rễ (nghiệp vụ/giao tiếp) trước khi kết thúc giai đoạn 1, tránh xếp lớp sai trọng tâm.</li>
-    </ul>
-  </div>
-
-  <h2 id="phuongphap">8. Ghi chú phương pháp &amp; hạn chế dữ liệu</h2>
+  <h2 id="phuongphap">7. Ghi chú phương pháp &amp; hạn chế dữ liệu</h2>
   <div class="card">
     <ul class="findings">
       <li><b>Nguồn dữ liệu 6/2026:</b> sheet <code>9 ĐTV T6-2026</code> trong file <code>01 De xuat dao tao 2026.xlsx</code> — 643 cuộc gọi. Đây là <b>tập cuộc gọi bị hệ thống gắn cờ vì khách hàng không hài lòng về dịch vụ</b> (không phải mẫu ngẫu nhiên toàn bộ cuộc gọi), nên các chỉ số trong báo cáo phản ánh "cách ĐTV xử lý tình huống khó", không phải chất lượng trung bình mọi cuộc gọi.</li>
@@ -477,6 +435,214 @@
       <li><b>1 giám sát viên (trong hồ sơ Bùi Thị Kim Anh) ghi chú hoài nghi độ chính xác của AI:</b> "AI đánh giá chưa chính xác lắm, vì ĐTV thưa máy nhỏ bị trừ điểm oan, hoặc KH cúp máy trước khi ĐTV kịp chào cũng bị trừ điểm oan" — nên xem điểm/gợi ý AI như tín hiệu tham khảo, cần đối chiếu với đánh giá con người trước khi kết luận về một cá nhân.</li>
       <li><b>Nguồn giáo án tham chiếu:</b> <code>02 Kich ban dao tao 2025.xlsx</code> (lớp "Nâng cao năng lực giao tiếp với KH khó tính" — công thức 3N, xin lỗi chủ động 4T, 5 chữ Dạ) và <code>03 Vong tron kiem soat.xlsx</code> (công cụ phân loại tình huống Chấp nhận/Ảnh hưởng/Kiểm soát, 20 tình huống mẫu).</li>
     </ul>
+  </div>
+
+  <div class="part-header">
+    <div class="part-label">Phần 2 / 3</div>
+    <div class="part-title">Kế hoạch bài giảng chi tiết — Ngày 1</div>
+    <div class="part-desc">Đào tạo trực tiếp cho 5 ĐTV Miền Nam · Xây dựng dựa trên đúng lỗi cá nhân đã xác định ở Phần 1 (mục 3 &amp; 6): xin lỗi chủ động (Thiện, Kim Anh), ngắt lời (Kim Anh, Minh Tâm), đồng cảm (Thu Thủy), chẩn đoán nguyên nhân (Kim Loan, Minh Tâm).</div>
+  </div>
+
+  <h2 id="ngay1">Ngày 1 — Đào tạo trực tiếp: 5 ĐTV Miền Nam</h2>
+  <div class="card">
+    <div class="session-meta">
+      <div class="m-item"><div class="l">Đối tượng</div><div class="v">5 ĐTV — MN</div></div>
+      <div class="m-item"><div class="l">Hình thức</div><div class="v">Trực tiếp (in-person)</div></div>
+      <div class="m-item"><div class="l">Thời lượng</div><div class="v">150 phút (2h30)</div></div>
+      <div class="m-item"><div class="l">Địa điểm</div><div class="v">Phòng đào tạo đơn vị</div></div>
+      <div class="m-item"><div class="l">Giảng viên</div><div class="v">1 GV chính + 1 giám sát ca trực hỗ trợ đóng vai KH</div></div>
+    </div>
+    <p style="margin-top:14px;"><b>Học viên:</b> Trần Thị Minh Thiện, Đặng Thị Thu Thủy, Bùi Thị Kim Anh, Cao Thị Minh Tâm, Trần Thị Kim Loan.</p>
+
+    <h3>Mục tiêu buổi học</h3>
+    <ul class="findings">
+      <li>Thiện &amp; Kim Anh chủ động chèn được câu xin lỗi trong 10-30 giây đầu khi nhận diện KH bức xúc (công thức 4T).</li>
+      <li>Kim Anh &amp; Minh Tâm giảm số lần ngắt lời KH, áp dụng được mẫu câu "ngắt lời lịch sự".</li>
+      <li>Thu Thủy áp dụng công thức 3N (Ngưng-Nghe-Nói) để tăng yếu tố đồng cảm trong câu trả lời.</li>
+      <li>Kim Loan &amp; Minh Tâm được chẩn đoán rõ nguyên nhân gốc rễ (nghiệp vụ hay thái độ) làm căn cứ xếp lớp tiếp theo.</li>
+    </ul>
+
+    <h3>Lịch trình chi tiết</h3>
+    <div class="table-scroll">
+      <table class="schedule">
+        <thead><tr><th>Giờ</th><th>Th.lượng</th><th>Nội dung</th><th>Hoạt động</th><th>Trọng tâm</th><th>Công cụ/Tài liệu</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time">0:00–0:10</td><td class="dur">10p</td>
+            <td>Khởi động &amp; ôn bài</td>
+            <td>Trò chơi phá băng "Vòng tròn cảm xúc"; ôn nhanh công thức 4T (Xin lỗi – Thừa nhận cảm xúc – Đưa giải pháp – Cảm ơn)</td>
+            <td>Cả 5 người</td>
+            <td>Slide, bảng in bánh xe cảm xúc</td>
+          </tr>
+          <tr>
+            <td class="time">0:10–0:25</td><td class="dur">15p</td>
+            <td>Nghe cuộc mẫu thực tế (ẩn danh KH)</td>
+            <td>Phát 2 trích đoạn ghi âm từ log 6/2026 — 1 cuộc lỗi "chưa xin lỗi", 1 cuộc lỗi "ngắt lời"; cả lớp cùng chỉ ra điểm cần sửa</td>
+            <td>Cả 5 người</td>
+            <td>Trích đoạn ghi âm đã ẩn danh thông tin KH</td>
+          </tr>
+          <tr>
+            <td class="time">0:25–0:55</td><td class="dur">30p</td>
+            <td><b>Module M1 — Xin lỗi chủ động &amp; công thức 4T</b></td>
+            <td>Lý thuyết công thức 4T + 5 chữ Dạ; luyện nói mẫu câu theo cặp</td>
+            <td><span class="focus-tag">Thiện, Kim Anh</span></td>
+            <td>Slide, phiếu mẫu câu</td>
+          </tr>
+          <tr>
+            <td class="time">0:55–1:05</td><td class="dur">10p</td>
+            <td>Giải lao</td>
+            <td>Nghe nhạc, giãn cơ</td>
+            <td>Cả 5 người</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="time">1:05–1:35</td><td class="dur">30p</td>
+            <td><b>Module M2 — Ngắt lời lịch sự &amp; lắng nghe chủ động</b></td>
+            <td>Kỹ năng đặt câu hỏi 3 tầng; mẫu câu "Dạ Em xin phép được hỏi thêm…"; thực hành theo cặp không ngắt lời quá 1 lần</td>
+            <td><span class="focus-tag">Kim Anh, Minh Tâm</span></td>
+            <td>Kịch bản mẫu, thẻ câu nhắc</td>
+          </tr>
+          <tr>
+            <td class="time">1:35–1:55</td><td class="dur">20p</td>
+            <td><b>Module M4 — Chẩn đoán nghiệp vụ vs. giao tiếp</b></td>
+            <td>Giám sát cùng cả lớp nghe 1 cuộc gọi thật của Kim Loan/Minh Tâm, phân loại nguyên nhân bất mãn KH qua khung Chấp nhận/Ảnh hưởng/Kiểm soát</td>
+            <td><span class="focus-tag">Kim Loan, Minh Tâm</span></td>
+            <td>Bảng phân loại A/I/C (Vòng tròn Kiểm soát)</td>
+          </tr>
+          <tr>
+            <td class="time">1:55–2:20</td><td class="dur">25p</td>
+            <td>Đóng vai cá nhân hoá</td>
+            <td>Mỗi ĐTV 5 phút đóng vai xử lý đúng tình huống lỗi của cá nhân mình; giám sát đóng vai KH khó tính</td>
+            <td>Lần lượt cả 5 người</td>
+            <td>Kịch bản tình huống riêng từng người</td>
+          </tr>
+          <tr>
+            <td class="time">2:20–2:30</td><td class="dur">10p</td>
+            <td>Đúc kết &amp; cam kết hành động</td>
+            <td>Mỗi người viết 1 điều sẽ thay đổi ngay tuần tới, ký cam kết</td>
+            <td>Cả 5 người</td>
+            <td>Phiếu cam kết</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Chuẩn bị trước buổi học</h3>
+    <ul class="plan-list">
+      <li>2 trích đoạn ghi âm mẫu (đã ẩn danh thông tin khách hàng) — cắt từ log tháng 6/2026, minh hoạ đúng lỗi "chưa xin lỗi" và "ngắt lời".</li>
+      <li>5 kịch bản tình huống đóng vai cá nhân hoá — mỗi kịch bản mô phỏng đúng dạng lỗi của từng người (tham chiếu mục "Đề xuất coaching 7/2026" của từng ĐTV ở Phần 1).</li>
+      <li>1 cuộc gọi thật của Kim Loan hoặc Minh Tâm để dùng cho Module M4 (chọn cuộc có gắn cờ "không hài lòng với ĐTV").</li>
+      <li>In sẵn bảng phân loại Vòng tròn Kiểm soát và phiếu cam kết hành động cho từng học viên.</li>
+    </ul>
+
+    <h3>Theo dõi sau buổi học</h3>
+    <p>Giám sát nghe lại tối thiểu 3 cuộc gọi/người trong tuần đầu sau đào tạo, đối chiếu với nội dung đã cam kết trong phiếu; báo cáo nhanh vào cuối tuần 1 tháng 7/2026.</p>
+  </div>
+
+  <div class="part-header">
+    <div class="part-label">Phần 3 / 3</div>
+    <div class="part-title">Kế hoạch bài giảng chi tiết — Ngày 2</div>
+    <div class="part-desc">Đào tạo online cho 4 ĐTV Miền Bắc · Trọng tâm can thiệp khẩn cho Nguyễn Thị Quế Anh, khắc phục lỗi ngắt lời của Đinh Thị Thảo, và tận dụng Đường Phương Thảo làm mentor chia sẻ kinh nghiệm cải thiện thành công.</div>
+  </div>
+
+  <h2 id="ngay2">Ngày 2 — Đào tạo online: 4 ĐTV Miền Bắc</h2>
+  <div class="card">
+    <div class="session-meta">
+      <div class="m-item"><div class="l">Đối tượng</div><div class="v">4 ĐTV — MB</div></div>
+      <div class="m-item"><div class="l">Hình thức</div><div class="v">Online (Zoom/Teams)</div></div>
+      <div class="m-item"><div class="l">Thời lượng</div><div class="v">150 phút (2h30)</div></div>
+      <div class="m-item"><div class="l">Nền tảng</div><div class="v">Camera bật, có breakout room</div></div>
+      <div class="m-item"><div class="l">Giảng viên</div><div class="v">1 GV chính + 1 giám sát hỗ trợ coaching riêng</div></div>
+    </div>
+    <p style="margin-top:14px;"><b>Học viên:</b> Đinh Thị Thảo, Đường Phương Thảo, Hà Thị Thục Yến, Nguyễn Thị Quế Anh.</p>
+
+    <h3>Mục tiêu buổi học</h3>
+    <ul class="findings">
+      <li>Can thiệp khẩn cho Quế Anh: áp dụng công thức 3N và câu đồng cảm, đồng thời rà lại trực tiếp sự cố 09/07/2026.</li>
+      <li>Đinh Thị Thảo nhận diện và sửa được lỗi ngắt lời qua chính transcript thật của mình (19/05/2025).</li>
+      <li>Đường Phương Thảo đóng vai mentor, truyền kinh nghiệm cải thiện thành công cho cả nhóm.</li>
+      <li>Hà Thị Thục Yến củng cố kỹ năng hiện có, hỗ trợ làm bạn luyện tập trong breakout room.</li>
+    </ul>
+
+    <h3>Lịch trình chi tiết</h3>
+    <div class="table-scroll">
+      <table class="schedule">
+        <thead><tr><th>Giờ</th><th>Th.lượng</th><th>Nội dung</th><th>Hoạt động</th><th>Trọng tâm</th><th>Công cụ/Nền tảng</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time">0:00–0:10</td><td class="dur">10p</td>
+            <td>Khởi động online</td>
+            <td>Check-in cảm xúc đầu giờ (mỗi người 1 từ), bật camera; mini game "Đoán cảm xúc qua giọng nói"</td>
+            <td>Cả 4 người</td>
+            <td>Zoom/Teams, kiểm tra mic</td>
+          </tr>
+          <tr>
+            <td class="time">0:10–0:30</td><td class="dur">20p</td>
+            <td><b>Module M5 — Chia sẻ kinh nghiệm điển hình</b></td>
+            <td>Đường Phương Thảo trình bày case thực tế đã cải thiện: cách áp dụng xin lỗi chủ động và "dạ/ạ" hiệu quả</td>
+            <td><span class="focus-tag">Đường Thảo dẫn dắt</span></td>
+            <td>Chia sẻ màn hình, slide case study</td>
+          </tr>
+          <tr>
+            <td class="time">0:30–1:00</td><td class="dur">30p</td>
+            <td><b>Module M3 — Nhận diện cảm xúc &amp; đồng cảm (công thức 3N)</b></td>
+            <td>Lý thuyết Ngưng-Nghe-Nói, bánh xe cảm xúc Plutchik; chuyển hoá câu khô khan thành câu đồng cảm</td>
+            <td><span class="focus-tag">Quế Anh</span></td>
+            <td>Slide, breakout luyện theo cặp</td>
+          </tr>
+          <tr>
+            <td class="time">1:00–1:10</td><td class="dur">10p</td>
+            <td>Giải lao online</td>
+            <td>Tắt camera nghỉ, giãn cơ</td>
+            <td>Cả 4 người</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="time">1:10–1:40</td><td class="dur">30p</td>
+            <td><b>Module M2 — Ngắt lời lịch sự</b></td>
+            <td>Phân tích trực tiếp transcript cuộc gọi 19/05/2025 của Đinh Thị Thảo (chia sẻ màn hình), chỉ rõ 3 lần ngắt lời liên tiếp và mẫu câu sửa</td>
+            <td><span class="focus-tag">Đinh Thị Thảo</span></td>
+            <td>Chia sẻ màn hình transcript đã ẩn danh</td>
+          </tr>
+          <tr>
+            <td class="time">1:40–2:05</td><td class="dur">25p</td>
+            <td>Breakout room thực hành theo cặp</td>
+            <td>Cặp 1: Quế Anh + Đường Thảo (mentor kèm ca khẩn); Cặp 2: Đinh Thảo + Thục Yến — đóng vai qua thoại trong phòng riêng</td>
+            <td>2 cặp song song</td>
+            <td>Breakout room, kịch bản tình huống riêng</td>
+          </tr>
+          <tr>
+            <td class="time">2:05–2:20</td><td class="dur">15p</td>
+            <td>Coaching 1-kèm-1 nhanh cho Quế Anh</td>
+            <td>Giám sát tách phòng riêng với Quế Anh, rà lại đúng phút 6:34 &amp; 8:32 trong sự cố 09/07/2026; 3 người còn lại làm bài tập viết câu đồng cảm</td>
+            <td><span class="focus-tag">Quế Anh</span></td>
+            <td>Phòng riêng (breakout), phiếu bài tập viết</td>
+          </tr>
+          <tr>
+            <td class="time">2:20–2:30</td><td class="dur">10p</td>
+            <td>Đúc kết chung &amp; lịch theo dõi</td>
+            <td>Mỗi người chia sẻ 1 điều tâm đắc; thống nhất lịch tái kiểm tra 2 tuần/lần cho Quế Anh &amp; Đinh Thị Thảo</td>
+            <td>Cả 4 người</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Chuẩn bị trước buổi học</h3>
+    <ul class="plan-list">
+      <li>Đường Phương Thảo chuẩn bị trước slide/case chia sẻ kinh nghiệm (10-15 phút nội dung, còn lại là hỏi-đáp).</li>
+      <li>Trích transcript cuộc gọi 19/05/2025 của Đinh Thị Thảo, ẩn danh thông tin khách hàng trước khi trình chiếu.</li>
+      <li>Chuẩn bị sẵn 2 breakout room (đặt tên rõ theo cặp) trước giờ học để không mất thời gian điều phối.</li>
+      <li>Thông báo trước cho học viên về việc ghi âm buổi học (nếu có) để dùng làm tư liệu coaching sau này.</li>
+      <li>Kiểm tra đường truyền/mic của từng học viên 5 phút trước giờ bắt đầu.</li>
+    </ul>
+
+    <h3>Lưu ý vận hành online</h3>
+    <p>Yêu cầu bật camera xuyên suốt (trừ giờ giải lao) để giám sát quan sát được thái độ/phản ứng; ưu tiên xử lý sự cố kỹ thuật trong 5 phút đầu, không để ảnh hưởng thời lượng module chính.</p>
+
+    <h3>Theo dõi sau buổi học</h3>
+    <p>Quế Anh &amp; Đinh Thị Thảo: tái kiểm tra 2 tuần/lần theo đúng đề xuất ở Phần 1 (mục "Ca ưu tiên khẩn" &amp; "Nhóm chưa cải thiện"). Đường Phương Thảo &amp; Hà Thị Thục Yến: theo dõi định kỳ như bình thường, không cần can thiệp thêm.</p>
   </div>
 
 </div>
