@@ -6,17 +6,21 @@
 <title>Báo cáo Đào tạo & EMAS 2025-2026 — 9 Điện thoại viên</title>
 <style>
   :root {
-    --surface-1: #fcfcfb;
-    --page: #f9f9f7;
-    --text-primary: #0b0b0b;
-    --text-secondary: #52514e;
-    --text-muted: #898781;
-    --grid: #e1e0d9;
-    --baseline: #c3c2b7;
-    --border: rgba(11,11,11,0.10);
+    --surface-1: #ffffff;
+    --page: #eef4fb;
+    --text-primary: #142033;
+    --text-secondary: #4c5a6e;
+    --text-muted: #8a97a8;
+    --grid: #e4ecf6;
+    --baseline: #c9d6e6;
+    --border: rgba(20,32,51,0.08);
     --blue: #2a78d6;
-    --blue-100: #cde2fb;
+    --blue-100: #dcecff;
     --blue-300: #6da7ec;
+    --aqua: #12a877;
+    --aqua-bg: #dff7ee;
+    --yellow: #eda100;
+    --yellow-bg: #fff2d6;
     --good: #0ca30c;
     --good-bg: #e6f5e6;
     --warning: #b8790f;
@@ -25,29 +29,6 @@
     --serious-bg: #fbe6db;
     --critical: #d03b3b;
     --critical-bg: #fbe2e2;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19;
-      --page: #0d0d0d;
-      --text-primary: #ffffff;
-      --text-secondary: #c3c2b7;
-      --text-muted: #898781;
-      --grid: #2c2c2a;
-      --baseline: #383835;
-      --border: rgba(255,255,255,0.10);
-      --blue: #3987e5;
-      --blue-100: #184f95;
-      --blue-300: #2a78d6;
-      --good: #0ca30c;
-      --good-bg: #123312;
-      --warning: #c98500;
-      --warning-bg: #3a2c0c;
-      --serious: #d9713f;
-      --serious-bg: #3a2416;
-      --critical: #e66767;
-      --critical-bg: #3a1414;
-    }
   }
   * { box-sizing: border-box; }
   body {
@@ -59,16 +40,26 @@
     line-height: 1.55;
   }
   .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px; }
-  h1 { font-size: 1.65rem; margin: 0 0 6px 0; }
-  h2 { font-size: 1.25rem; margin: 40px 0 14px 0; padding-top: 8px; border-top: 1px solid var(--grid); }
+  .hero {
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
+    border-radius: 18px;
+    padding: 30px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(42,120,214,0.18);
+  }
+  .hero h1 { color: #ffffff; margin: 0 0 8px 0; }
+  .hero .subtitle { color: rgba(255,255,255,0.9); margin-bottom: 0; }
+  h1 { font-size: 1.7rem; margin: 0 0 6px 0; }
+  h2 { font-size: 1.3rem; margin: 44px 0 14px 0; padding-bottom: 10px; border-bottom: 3px solid var(--blue-100); color: var(--text-primary); }
   h3 { font-size: 1.05rem; margin: 0 0 8px 0; }
   .subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 28px; }
   .card {
     background: var(--surface-1);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px 22px;
-    margin-bottom: 18px;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(20,32,51,0.05);
   }
   .lede { font-size: 1rem; color: var(--text-primary); }
   ul.findings { margin: 10px 0 0 0; padding-left: 20px; }
@@ -129,9 +120,9 @@
   .toc-group-label { width: 100%; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 10px 0 -2px 0; }
   .toc-group-label:first-child { margin-top: 0; }
 
-  .part-header { margin: 56px 0 24px 0; padding: 22px 24px; background: var(--surface-1); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 10px; }
+  .part-header { margin: 56px 0 24px 0; padding: 22px 24px; background: linear-gradient(135deg, var(--blue-100), var(--aqua-bg)); border: 1px solid var(--border); border-left: 6px solid var(--blue); border-radius: 14px; }
   .part-header .part-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); font-weight: 700; margin-bottom: 4px; }
-  .part-header .part-title { font-size: 1.4rem; margin: 0; font-weight: 700; }
+  .part-header .part-title { font-size: 1.45rem; margin: 0; font-weight: 700; color: var(--text-primary); }
   .part-header .part-desc { color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px; }
 
   .session-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 14px 0 4px 0; }
@@ -143,14 +134,50 @@
   table.schedule td.time { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
   table.schedule td.dur { white-space: nowrap; color: var(--text-muted); font-size: 0.8rem; }
   .focus-tag { display: inline-block; padding: 1px 7px; border-radius: 6px; background: var(--blue-100); color: var(--blue); font-size: 0.75rem; font-weight: 600; }
+
+  .game-banner { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow-bg); color: var(--warning); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+
+  .flashcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-top: 14px; }
+  .flip-card { height: 150px; cursor: pointer; perspective: 1200px; }
+  .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+  .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+  .flip-card-front, .flip-card-back {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; box-shadow: 0 2px 8px rgba(20,32,51,0.08);
+  }
+  .flip-card-front { background: linear-gradient(135deg, var(--blue-100), #ffffff); color: var(--blue); }
+  .flip-card-front .fc-term { font-size: 1.1rem; font-weight: 800; }
+  .flip-card-front .fc-hint { font-size: 0.7rem; color: var(--text-muted); margin-top: 8px; }
+  .flip-card-back { background: linear-gradient(135deg, var(--aqua-bg), #ffffff); color: var(--text-primary); transform: rotateY(180deg); font-size: 0.8rem; line-height: 1.4; }
+
+  .quiz-q { background: var(--page); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; border: 1px solid var(--border); }
+  .quiz-q .q-title { font-weight: 700; margin-bottom: 10px; }
+  .quiz-opt { display: block; padding: 9px 14px; margin-bottom: 7px; border-radius: 10px; border: 2px solid var(--border); cursor: pointer; background: #ffffff; font-size: 0.88rem; transition: border-color 0.15s, background 0.15s; }
+  .quiz-opt:hover { border-color: var(--blue-300); }
+  .quiz-opt.selected { border-color: var(--blue); background: var(--blue-100); }
+  .quiz-opt.correct { border-color: var(--good); background: var(--good-bg); font-weight: 600; }
+  .quiz-opt.incorrect { border-color: var(--critical); background: var(--critical-bg); }
+  .quiz-opt.locked { cursor: default; }
+  .quiz-actions { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+  .quiz-submit-btn {
+    background: linear-gradient(135deg, var(--blue), var(--aqua)); color: #ffffff; border: none;
+    padding: 11px 24px; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(42,120,214,0.25);
+  }
+  .quiz-submit-btn:hover { filter: brightness(1.06); }
+  .quiz-submit-btn:disabled { opacity: 0.5; cursor: default; }
+  .quiz-score { font-weight: 800; font-size: 1.05rem; }
 </style>
 </head>
 <body>
 
 <div class="wrap">
 
-  <h1>Đào tạo &amp; Chấm điểm EMAS — 9 Điện thoại viên</h1>
-  <div class="subtitle">Đối chiếu lịch sử đào tạo/coaching 2025 với hiện trạng cuộc gọi tháng 6/2026 · Nguồn: <code>D:\CLAUDE\BRCD\EMAS</code> (thư mục 2025 &amp; 2026)</div>
+  <div class="hero">
+    <h1>📞 Đào tạo &amp; Chấm điểm EMAS — 9 Điện thoại viên</h1>
+    <div class="subtitle">Đối chiếu lịch sử đào tạo/coaching 2025 với hiện trạng cuộc gọi tháng 6/2026 · Nguồn: <code>D:\CLAUDE\BRCD\EMAS</code> (thư mục 2025 &amp; 2026)</div>
+  </div>
 
   <div class="card">
     <div class="lede"><b>Tóm tắt điều hành.</b> Trong 9 ĐTV, 5 người có hồ sơ đào tạo/coaching riêng trong 2025 (Trần Thị Minh Thiện, Đinh Thị Thảo, Đường Phương Thảo, Bùi Thị Kim Anh, Nguyễn Thị Quế Anh). Đối chiếu với 643 cuộc gọi bị gắn cờ/phàn nàn của khách hàng trong tháng 6/2026:</div>
@@ -170,6 +197,7 @@
       <a href="#khan">Ca ưu tiên khẩn</a>
       <a href="#theodoi">Nhóm cần theo dõi</a>
       <a href="#phuongphap">Ghi chú phương pháp</a>
+      <a href="#ontap">🎮 Ôn tập &amp; Game</a>
       <div class="toc-group-label">Phần 2 — Ngày 1 (trực tiếp, MN)</div>
       <a href="#ngay1">Kế hoạch bài giảng Ngày 1</a>
       <div class="toc-group-label">Phần 3 — Ngày 2 (online, MB)</div>
@@ -178,12 +206,12 @@
   </div>
 
   <div class="part-header">
-    <div class="part-label">Phần 1 / 3</div>
+    <div class="part-label">📊 Phần 1 / 3</div>
     <div class="part-title">Dữ liệu phân tích hiện tại</div>
     <div class="part-desc">Đối chiếu lịch sử đào tạo/coaching 2025 với hiện trạng chấm điểm EMAS tháng 6/2026 — làm căn cứ xây dựng 2 kế hoạch bài giảng ở Phần 2 &amp; 3.</div>
   </div>
 
-  <h2 id="tongquan">1. Tổng quan hiện trạng tháng 6/2026</h2>
+  <h2 id="tongquan">📈 1. Tổng quan hiện trạng tháng 6/2026</h2>
   <div class="card">
     <h3>Tỷ lệ cuộc gọi khách hàng "không hài lòng với ĐTV" (trong các cuộc gọi bị gắn cờ/phàn nàn)</h3>
     <div class="note">Xếp theo thứ tự giảm dần · n = số cuộc gọi bị gắn cờ phân tích trong tháng 6/2026</div>
@@ -203,7 +231,7 @@
     </div>
   </div>
 
-  <h2 id="matrix">2. Ma trận lịch sử đào tạo/coaching 2025</h2>
+  <h2 id="matrix">🗂️ 2. Ma trận lịch sử đào tạo/coaching 2025</h2>
   <div class="card">
     <div class="table-scroll">
       <table id="table-matrix"></table>
@@ -211,7 +239,7 @@
     <div class="note" style="margin-top:10px;">Ô màu cam = có ghi nhận lỗi cụ thể trong đợt đó · Ô vàng = có buổi coaching 1-kèm-1 riêng (ngoài 3 đợt lớp chính thức) · Ô xám = không có dữ liệu/không áp dụng</div>
   </div>
 
-  <h2 id="chuacaithien">3. Nhóm đã đào tạo nhiều đợt (2025) nhưng chưa cải thiện rõ</h2>
+  <h2 id="chuacaithien">⚠️ 3. Nhóm đã đào tạo nhiều đợt (2025) nhưng chưa cải thiện rõ</h2>
 
   <details class="agent" open>
     <summary>Trần Thị Minh Thiện (MN) — 2 đợt 2025 · lỗi "chưa chủ động xin lỗi KH" tái diễn <span class="chev">▸</span></summary>
@@ -332,7 +360,7 @@
     </div>
   </details>
 
-  <h2 id="thanhcong">4. Ca thành công — đào tạo có hiệu quả khi theo sát</h2>
+  <h2 id="thanhcong">🌟 4. Ca thành công — đào tạo có hiệu quả khi theo sát</h2>
   <details class="agent" open>
     <summary>Đường Phương Thảo (MB) — bị nhắc ở cả 3 đợt 2025, nay là chỉ số tốt nhất toàn nhóm 9 người <span class="chev">▸</span></summary>
     <div class="agent-body">
@@ -365,7 +393,7 @@
     </div>
   </details>
 
-  <h2 id="khan">5. Ca ưu tiên khẩn — tách riêng khỏi mẫu "đào tạo nhiều đợt"</h2>
+  <h2 id="khan">🚨 5. Ca ưu tiên khẩn — tách riêng khỏi mẫu "đào tạo nhiều đợt"</h2>
   <details class="agent" open>
     <summary>Nguyễn Thị Quế Anh (MB) — đã coaching riêng 08/2025, nay là chỉ số kém nhất toàn bộ 9 ĐTV + sự cố mới 7/2026 <span class="chev">▸</span></summary>
     <div class="agent-body">
@@ -397,7 +425,7 @@
     </div>
   </details>
 
-  <h2 id="theodoi">6. Nhóm không có hồ sơ đào tạo 2025 — cần theo dõi/điều tra thêm</h2>
+  <h2 id="theodoi">👀 6. Nhóm không có hồ sơ đào tạo 2025 — cần theo dõi/điều tra thêm</h2>
   <div class="card">
     <p>3 ĐTV này không xuất hiện trong bất kỳ đợt đào tạo hay hồ sơ coaching 2025 nào được lưu trữ. Không thể kết luận "chưa cải thiện" vì không có gì để so sánh — nhưng số liệu 6/2026 cho thấy mức độ ưu tiên khác nhau rõ rệt giữa 3 người.</p>
     <table>
@@ -425,7 +453,7 @@
     </table>
   </div>
 
-  <h2 id="phuongphap">7. Ghi chú phương pháp &amp; hạn chế dữ liệu</h2>
+  <h2 id="phuongphap">📝 7. Ghi chú phương pháp &amp; hạn chế dữ liệu</h2>
   <div class="card">
     <ul class="findings">
       <li><b>Nguồn dữ liệu 6/2026:</b> sheet <code>9 ĐTV T6-2026</code> trong file <code>01 De xuat dao tao 2026.xlsx</code> — 643 cuộc gọi. Đây là <b>tập cuộc gọi bị hệ thống gắn cờ vì khách hàng không hài lòng về dịch vụ</b> (không phải mẫu ngẫu nhiên toàn bộ cuộc gọi), nên các chỉ số trong báo cáo phản ánh "cách ĐTV xử lý tình huống khó", không phải chất lượng trung bình mọi cuộc gọi.</li>
@@ -437,13 +465,26 @@
     </ul>
   </div>
 
+  <h2 id="ontap">🎮 Ôn tập nhanh &amp; Trò chơi khởi động</h2>
+  <div class="card">
+    <p>Bộ công cụ ôn tập nhanh dùng chung cho phần khởi động của cả Ngày 1 &amp; Ngày 2 — giúp học viên nhớ lại các công thức cốt lõi trước khi vào nội dung chính, tạo không khí sinh động thay vì lý thuyết khô khan.</p>
+
+    <div class="game-banner">🃏 Flashcard ôn tập — bấm vào thẻ để lật xem đáp án</div>
+    <div class="flashcards" id="flashcards"></div>
+  </div>
+
+  <div class="card">
+    <div class="game-banner">🎯 Mini Game — Đố vui tình huống (5 câu)</div>
+    <div id="quiz-root"></div>
+  </div>
+
   <div class="part-header">
-    <div class="part-label">Phần 2 / 3</div>
+    <div class="part-label">🏫 Phần 2 / 3</div>
     <div class="part-title">Kế hoạch bài giảng chi tiết — Ngày 1</div>
     <div class="part-desc">Đào tạo trực tiếp cho 5 ĐTV Miền Nam · Xây dựng dựa trên đúng lỗi cá nhân đã xác định ở Phần 1 (mục 3 &amp; 6): xin lỗi chủ động (Thiện, Kim Anh), ngắt lời (Kim Anh, Minh Tâm), đồng cảm (Thu Thủy), chẩn đoán nguyên nhân (Kim Loan, Minh Tâm).</div>
   </div>
 
-  <h2 id="ngay1">Ngày 1 — Đào tạo trực tiếp: 5 ĐTV Miền Nam</h2>
+  <h2 id="ngay1">🏫 Ngày 1 — Đào tạo trực tiếp: 5 ĐTV Miền Nam</h2>
   <div class="card">
     <div class="session-meta">
       <div class="m-item"><div class="l">Đối tượng</div><div class="v">5 ĐTV — MN</div></div>
@@ -470,7 +511,7 @@
           <tr>
             <td class="time">0:00–0:10</td><td class="dur">10p</td>
             <td>Khởi động &amp; ôn bài</td>
-            <td>Trò chơi phá băng "Vòng tròn cảm xúc"; ôn nhanh công thức 4T (Xin lỗi – Thừa nhận cảm xúc – Đưa giải pháp – Cảm ơn)</td>
+            <td>Trò chơi phá băng "Vòng tròn cảm xúc"; dùng bộ <a href="#ontap">🃏 Flashcard &amp; 🎯 Mini Game</a> chung để ôn nhanh 4T, 3N, 5 chữ Dạ</td>
             <td>Cả 5 người</td>
             <td>Slide, bảng in bánh xe cảm xúc</td>
           </tr>
@@ -540,12 +581,12 @@
   </div>
 
   <div class="part-header">
-    <div class="part-label">Phần 3 / 3</div>
+    <div class="part-label">💻 Phần 3 / 3</div>
     <div class="part-title">Kế hoạch bài giảng chi tiết — Ngày 2</div>
     <div class="part-desc">Đào tạo online cho 4 ĐTV Miền Bắc · Trọng tâm can thiệp khẩn cho Nguyễn Thị Quế Anh, khắc phục lỗi ngắt lời của Đinh Thị Thảo, và tận dụng Đường Phương Thảo làm mentor chia sẻ kinh nghiệm cải thiện thành công.</div>
   </div>
 
-  <h2 id="ngay2">Ngày 2 — Đào tạo online: 4 ĐTV Miền Bắc</h2>
+  <h2 id="ngay2">💻 Ngày 2 — Đào tạo online: 4 ĐTV Miền Bắc</h2>
   <div class="card">
     <div class="session-meta">
       <div class="m-item"><div class="l">Đối tượng</div><div class="v">4 ĐTV — MB</div></div>
@@ -572,7 +613,7 @@
           <tr>
             <td class="time">0:00–0:10</td><td class="dur">10p</td>
             <td>Khởi động online</td>
-            <td>Check-in cảm xúc đầu giờ (mỗi người 1 từ), bật camera; mini game "Đoán cảm xúc qua giọng nói"</td>
+            <td>Check-in cảm xúc đầu giờ (mỗi người 1 từ), bật camera; dùng bộ <a href="#ontap">🃏 Flashcard &amp; 🎯 Mini Game</a> chung để ôn nhanh trước khi vào module chính</td>
             <td>Cả 4 người</td>
             <td>Zoom/Teams, kiểm tra mic</td>
           </tr>
@@ -754,6 +795,124 @@
     mtbody.appendChild(tr);
   });
   mtbl.appendChild(mtbody);
+
+  // --- Flashcards ---
+  var flashData = [
+    { term: "4T", back: "Xin lỗi – Thừa nhận cảm xúc – Đưa giải pháp – Cảm ơn. Dùng khi KH bức xúc, phản ánh dịch vụ." },
+    { term: "3N", back: "Ngưng – Nghe – Nói. Ngưng: nhận diện cảm xúc KH &amp; của mình. Nghe: lắng nghe chủ động. Nói: phản hồi đồng cảm." },
+    { term: "5 chữ Dạ", back: "Dạ em hiểu · Dạ em xin lỗi · Dạ chờ máy em kiểm tra · Dạ em hỗ trợ ngay · Dạ em cảm ơn." },
+    { term: "Vòng tròn Kiểm soát", back: "Chấp nhận (A) — không đổi được · Ảnh hưởng (I) — có thể thuyết phục/tác động · Kiểm soát (C) — do chính mình quyết định." },
+    { term: "Ngắt lời lịch sự", back: "“Dạ Em xin phép được hỏi thêm thông tin…” — thay vì cắt ngang khi KH đang nói." },
+    { term: "Câu đồng cảm", back: "“Dạ em hiểu chị khó chịu vì…” — thay vì giải thích khô khan, thiếu cảm xúc." }
+  ];
+  var fcRoot = document.getElementById('flashcards');
+  flashData.forEach(function(d) {
+    var card = document.createElement('div');
+    card.className = 'flip-card';
+    card.innerHTML =
+      '<div class="flip-card-inner">' +
+        '<div class="flip-card-front"><div class="fc-term">' + d.term + '</div><div class="fc-hint">Bấm để xem</div></div>' +
+        '<div class="flip-card-back">' + d.back + '</div>' +
+      '</div>';
+    card.addEventListener('click', function() { card.classList.toggle('flipped'); });
+    fcRoot.appendChild(card);
+  });
+
+  // --- Mini quiz ---
+  var quizData = [
+    {
+      q: "KH bức xúc vì bị trừ tiền cho dịch vụ chưa đăng ký. ĐTV nên mở đầu phản hồi bằng câu nào?",
+      opts: [
+        "Anh chưa hiểu đúng quy trình rồi ạ",
+        "Dạ em xin lỗi vì sự bất tiện này, em sẽ kiểm tra ngay cho anh ạ",
+        "Để em hỏi lại vì em không phụ trách mảng này"
+      ],
+      correct: 1
+    },
+    {
+      q: "Khi KH đang nói mà ĐTV cần hỏi thêm thông tin, câu nào thể hiện đúng kỹ năng “ngắt lời lịch sự”?",
+      opts: [
+        "Em đang hỏi tên chị mà",
+        "Dạ Em xin phép được hỏi thêm thông tin là tên của Chủ thuê bao là gì ạ?",
+        "Im lặng chờ KH nói xong hoàn toàn, dù cuộc gọi kéo dài bao lâu"
+      ],
+      correct: 1
+    },
+    {
+      q: "Trong công thức 3N, chữ N thứ hai là gì?",
+      opts: ["Nghe", "Nói", "Ngưng"],
+      correct: 0
+    },
+    {
+      q: "Tình huống “Hệ thống tra cứu bị treo, không thể kiểm tra thông tin KH” thuộc vòng nào trong Vòng tròn Kiểm soát?",
+      opts: ["Chấp nhận (A)", "Ảnh hưởng (I)", "Kiểm soát (C)"],
+      correct: 0
+    },
+    {
+      q: "Đâu là ví dụ đúng của “xin lỗi chủ động” (theo ca thực tế của Đường Phương Thảo)?",
+      opts: [
+        "Đợi KH yêu cầu xin lỗi rồi mới nói",
+        "“Thế thì em xin lỗi là trên hệ thống của em lại chưa nhìn thấy thông tin anh đóng trước…” — nói ngay khi phát hiện sai lệch",
+        "Không cần xin lỗi nếu lỗi không phải do ĐTV gây ra"
+      ],
+      correct: 1
+    }
+  ];
+  var quizRoot = document.getElementById('quiz-root');
+  var quizAnswers = new Array(quizData.length).fill(null);
+  var quizLocked = false;
+
+  quizData.forEach(function(item, qi) {
+    var qDiv = document.createElement('div');
+    qDiv.className = 'quiz-q';
+    var title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (qi + 1) + '. ' + item.q;
+    qDiv.appendChild(title);
+    item.opts.forEach(function(opt, oi) {
+      var optDiv = document.createElement('div');
+      optDiv.className = 'quiz-opt';
+      optDiv.textContent = opt;
+      optDiv.addEventListener('click', function() {
+        if (quizLocked) return;
+        var siblings = qDiv.querySelectorAll('.quiz-opt');
+        siblings.forEach(function(s) { s.classList.remove('selected'); });
+        optDiv.classList.add('selected');
+        quizAnswers[qi] = oi;
+      });
+      qDiv.appendChild(optDiv);
+    });
+    quizRoot.appendChild(qDiv);
+  });
+
+  var actionsDiv = document.createElement('div');
+  actionsDiv.className = 'quiz-actions';
+  var submitBtn = document.createElement('button');
+  submitBtn.className = 'quiz-submit-btn';
+  submitBtn.textContent = 'Nộp bài';
+  var scoreSpan = document.createElement('span');
+  scoreSpan.className = 'quiz-score';
+  actionsDiv.appendChild(submitBtn);
+  actionsDiv.appendChild(scoreSpan);
+  quizRoot.appendChild(actionsDiv);
+
+  submitBtn.addEventListener('click', function() {
+    if (quizLocked) return;
+    quizLocked = true;
+    var score = 0;
+    var qDivs = quizRoot.querySelectorAll('.quiz-q');
+    qDivs.forEach(function(qDiv, qi) {
+      var opts = qDiv.querySelectorAll('.quiz-opt');
+      opts.forEach(function(optDiv, oi) {
+        optDiv.classList.add('locked');
+        if (oi === quizData[qi].correct) optDiv.classList.add('correct');
+        else if (oi === quizAnswers[qi]) optDiv.classList.add('incorrect');
+      });
+      if (quizAnswers[qi] === quizData[qi].correct) score++;
+    });
+    scoreSpan.textContent = '🎉 Điểm: ' + score + '/' + quizData.length;
+    submitBtn.disabled = true;
+  });
 })();
 </script>
 </body>
